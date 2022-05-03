@@ -67,3 +67,7 @@ The system quickly absorbed the best design patterns (ORM, OpenAPI, plugins, ...
 The plugin was based on [Scripted Cloud Plugin](https://plugins.jenkins.io/scripted-cloud-plugin/), became a simplification of the [Kubernetes plugin](https://plugins.jenkins.io/kubernetes/) and works quite the same way. It is using Jenkins cloud extension point and when it sees the workload in queue and the label is serviceable by the Aquarium Fish cluster - it creates the new node and sends the Application request to the cluster, which allocating the Resource and it connects back to the Jenkins, executing workload and after that node destroys the Resource after that.
 
 Overall the plugin is simple, but shows the majority of the processes to use the Aquarium API correctly. It also uses OpenAPI to generate client source code out of the API specification provided by Aquarium Fish. It initializes from init host and later can get the list of cluster nodes to connect to one of them in case the init host becomes unavailable.
+
+## Internal processes
+
+You can find the internal processes document right here: [[Aquarium: Internal Processes]]
