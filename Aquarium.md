@@ -29,7 +29,7 @@ Initially we had a huge demand for the stability of Build/Release infrastructure
 
 So the first step was to build the images and after that separate Jenkins server from the agents - that's how Aquarium PoC saw the light. The experience with Clouds and Kubernetes showed a relatively good way to solve all those issues, so experimentation was begin.
 
-## [Aquarium Bait](https://github.com/adobe/aquarium-bait)
+### [Aquarium Bait](https://github.com/adobe/aquarium-bait)
 
 [Aquarium Bait](https://github.com/adobe/aquarium-bait) was the first part of the Aquarium system developed in order to test the optimal ways of building the stable and reliable environments for Build/Release purposes. For sure configuration management showed its teeth by making the maintenance of the huge pool of machines unbearable. This is not how we wanted to see the future, so first of all found the root cause - complexity of those scripts are coming from the *unknown state* of the original system. So it tries to maintain the system state without knowing the previous state which is ridiculous idea.
 
@@ -52,7 +52,7 @@ For the PoC we chosen VMWare VMX (Fusion/Workstation) due to the next reasons:
 
 The implementation took a while and was mostly aimed to layering of the images of MacOS and, later, Windows platforms - because they are the most complicated for automation. For now VMX is still the best choice from sandboxing, cross-platform, feature-support and control perspective. The beauty of VM - that it allows a complete control over the OS, so complete (shell + UI through VNC) automation is possible. As the future plans that allowed us to build the images in VM and after that move them to HW machines.
 
-## [Aquarium Fish](https://github.com/adobe/aquarium-fish)
+### [Aquarium Fish](https://github.com/adobe/aquarium-fish)
 
 [Aquarium Fish](https://github.com/adobe/aquarium-fish) was the second step, because it needs the images to operate on. We found that to create the completely distributed system we need some sort of internal database and [DQlite](https://github.com/canonical/dqlite) was seen as a good option. Golang was chosen because of the available bindings to dqlite, no GIL, wide range of available packages and ability to compile one binary.
 
@@ -60,7 +60,7 @@ The database object model was designed to serve the distributed cluster requirem
 
 The system quickly absorbed the best design patterns (ORM, OpenAPI, plugins, ...) and become a quite compact daemon with an attempt to become a sandboxing solution for the dynamic environments, which gives an answer to the regular security question "do we need to strictly control what's executed on the environment?" and the answer is "NO, it's easier to sandbox the executable code, allow it a limited controlled access to the required services and destroy the environment afterwards".
 
-## [Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins)
+### [Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins)
 
 [Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins) - was the last part of the system to show how it will interact with the Aquarium Fish to dynamically allocate the agents, which are connects back to Jenkins server. In order to do that the Aquarium Fish and Bait images need to support the Metadata processing (just like in clouds) which is sent by the plugin (agent name, agent secret, jenkins url, ...).
 
