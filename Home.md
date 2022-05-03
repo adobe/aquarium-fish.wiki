@@ -1,4 +1,4 @@
-Aquarium Fish - is a completely distributed heterogeneous dynamic resource management system. It's a userspace daemon that serves the resources of the hardware node or cluster remote resources (as clouds).
+Aquarium Fish - is a main part of [[Aquarium]] and completely distributed heterogeneous dynamic resource management system. It's a userspace daemon that serves the resources of the hardware node pool or remote resources (like clouds).
 
 > CO: Fish lives in Aquarium
 
