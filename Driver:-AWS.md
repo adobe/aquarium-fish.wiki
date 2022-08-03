@@ -1,0 +1,55 @@
+# AWS driver
+
+AWS is the first cloud driver you can use with Aquarium Fish - now in addition to your local
+resources you can borrow the resources from outside. It needs some additional preparation to
+integrate those instances to your infrastructure to work similarly as the local envs, but sometimes
+it worth it.
+
+## Usage
+
+To use the driver you need:
+* Create the image - you can use regular AMI's provided by AWS, Aquarium Bait will support in [adobe/aquarium-bait#3](https://github.com/adobe/aquarium-bait/issues/3)
+* Put the AWS driver configuration & credentials into the Fish config
+* Run the Aquarium Fish node, create Label and send Application to receive the resource you want
+
+## Configuration
+
+Describes the driver options in the `drivers` section in the aquarium-fish config file:
+```yaml
+drivers:
+  - name: aws
+    cfg:
+      region:     string  # The AWS EC2 region to use
+      key_id:     string  # IAM role credential key id
+      secret_key: string  # IAM role credential secret key
+```
+
+## Label definition
+
+Describes the available options of the driver label definition:
+```yaml
+definition:
+  image:          string  # EC2 AMI ID you want to use as image for the instance
+  instance_type:  string  # EC2 instance type, [AWS Instance Types](https://aws.amazon.com/ec2/instance-types/)
+  security_group: string  # EC2 VPC Security group ID to attach to the instance
+
+  userdata_format: string  # Empty if not needed or "json", "env", "ps1" to store the metadata in instance userdata field
+  userdata_prefix: string  # Could be used with "env" or "ps1" format to add some prefix to each flattened key of the metadata
+
+  requirements:
+    cpu:     uint    # Amount of CPUs (threads), not used and defined in `instance_type`
+    ram:     uint    # Amount of memory (in GB), not used and defined in `instance_type`
+    network: string  # Empty, VPC ID or Subnet ID, if empty - will use default VPC, if VPC - will use the underused subnet of it
+
+    disks:   map     # Disks to create/use in the VM
+      <path>:        # Path of the disk device, [AWS User Guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/device_naming.html)
+        size:  uint    # Size of the new disk (in GB), raw disk will be created
+        clone: string  # Disk Snapshot ID ("snap-...") to use as a source disk
+```
+
+## Examples:
+
+* Create Label:
+  * [example/create_label-aws-ubuntu2004.sh](../blob/main/example/create_label-aws-ubuntu2004.sh)
+* Run application:
+  * [example/run_application-aws-ubuntu2004.sh](../blob/main/example/run_application-aws-ubuntu2004.sh)
