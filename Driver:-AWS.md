@@ -29,9 +29,9 @@ drivers:
 Describes the available options of the driver label definition:
 ```yaml
 definition:
-  image:          string  # EC2 AMI ID you want to use as image for the instance
+  image:          string  # EC2 AMI ID/Name (not a tag) you want to use as image for the instance
   instance_type:  string  # EC2 instance type, [AWS Instance Types](https://aws.amazon.com/ec2/instance-types/)
-  security_group: string  # EC2 VPC Security group ID to attach to the instance
+  security_group: string  # EC2 VPC Security group ID/Name (not a tag) to attach to the instance
 
   userdata_format: string  # Empty if not needed or "json", "env", "ps1" to store the metadata in instance userdata field
   userdata_prefix: string  # Could be used with "env" or "ps1" format to add some prefix to each flattened key of the metadata
@@ -39,13 +39,14 @@ definition:
   requirements:
     cpu:     uint    # Amount of CPUs (threads), not used and defined in `instance_type`
     ram:     uint    # Amount of memory (in GB), not used and defined in `instance_type`
-    network: string  # Empty, VPC ID or Subnet ID, if empty - will use default VPC, if VPC - will use the underused subnet of it
+    network: string  # Empty, VPC ID, Subnet ID or Tag:Value of vpc/subnet, if empty - will use default VPC, if VPC - will use the underused subnet of it
 
     disks:   map     # Disks to create/use in the VM
       <path>:        # Path of the disk device, [AWS User Guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/device_naming.html)
         size:  uint    # Size of the new disk (in GB), raw disk will be created
-        clone: string  # Disk Snapshot ID ("snap-...") to use as a source disk
+        clone: string  # Disk Snapshot ID/Tag:Value to use as a source disk
 ```
+*NOTICE*: You can use names or tags where it's possible only if the owner is the same as the project for security reasons.
 
 ## Examples:
 
