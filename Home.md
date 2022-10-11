@@ -10,9 +10,9 @@ The components of the Aquarium Fish are packed to single binary for each support
 * One binary - golang codebase to simplify integration and distribution
 * ORM - uses transparent Structure - DB - Structure translation so no need to worry about DB data much
 * REST API - simple way to communicate (Basic Auth + TLS transport included) and generated out of OpenAPI specs
-* Drivers - can work with any kind of resources (VMWare Fusion for MacOS, docker... But overall will be able to manage clouds & HW as well)
+* Drivers - can work with any kind of resources (VMWare Fusion for MacOS, docker... But overall it's able to manage clouds & HW as well)
 * Simple start - just 2 TCP ports (API & DB sync) & drivers additional configs if needed
-* Modular - easy to replace components if needed
+* Modular - easy to replace components with your own implementation
 * Secure - SSL certificates and API keys to easy access the functionality
 * Built-in proxy with allowlists - for proper sandboxing of the environments, business continuity and nice load distribution
 
