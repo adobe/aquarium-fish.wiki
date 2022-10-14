@@ -29,7 +29,26 @@ drivers:
 
 ### Account configuration:
 
-The account user should have access to EC2:Full and KMS:ListAliases. EC2 could be reduced down to a number of permissions but for that it's better to check the used requests in aws driver sources or use AWS IAM Access Advisor to remove unused permissions.
+The account user should have access to EC2::Full and KMS::ListAliases. EC2 could be reduced down to a number of permissions but for that it's better to check the used requests in aws driver sources or use AWS IAM Access Advisor to remove unused permissions:
+```
+EC2::CreateImage
+EC2::CreateKeyPair
+EC2::CreateSnapshots
+EC2::CreateTags
+EC2::DeleteKeyPair
+EC2::DescribeImages
+EC2::DescribeInstances
+EC2::DescribeRegions
+EC2::DescribeSecurityGroups
+EC2::DescribeSnapshots
+EC2::DescribeSubnets
+EC2::DescribeVolumes
+EC2::DescribeVpcs
+EC2::RunInstances
+EC2::StopInstances
+EC2::TerminateInstances
+KMS::ListAliases
+```
 
 ## Label definition
 
