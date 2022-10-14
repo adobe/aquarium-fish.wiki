@@ -27,6 +27,10 @@ drivers:
       instance_tags: map     # Instance tags to use when this node provision them (to identify the node for example)
 ```
 
+### Account configuration:
+
+The account user should have access to EC2:Full and KMS:ListAliases. EC2 could be reduced down to a number of permissions but for that it's better to check the used requests in aws driver sources or use AWS IAM Access Advisor to remove unused permissions.
+
 ## Label definition
 
 Describes the available options of the driver label definition:
