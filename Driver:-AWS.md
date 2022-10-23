@@ -38,12 +38,13 @@ EC2::CreateTags
 EC2::DeleteKeyPair          # Needed only to create images by Aquarium Bait
 EC2::DescribeImages
 EC2::DescribeInstances
-EC2::DescribeRegions
+EC2::DescribeRegions        # Needed only to create images by Aquarium Bait
 EC2::DescribeSecurityGroups
 EC2::DescribeSnapshots
 EC2::DescribeSubnets
 EC2::DescribeVolumes
 EC2::DescribeVpcs
+EC2::GetPasswordData        # Needed only to create images by Aquarium Bait
 EC2::RunInstances
 EC2::StopInstances          # Needed only to create images by Aquarium Bait
 EC2::TerminateInstances
