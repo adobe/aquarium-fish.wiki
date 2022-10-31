@@ -6,14 +6,14 @@ The components of the Aquarium Fish are packed to single binary for each support
 
 ## Features
 
-* Distributed - uses DQLite (sqlite + raft consensus) to have no external DB dependencies
+* Distributed - uses SQLite and cluster sync consensus to have no external DB dependencies
 * One binary - golang codebase to simplify integration and distribution
 * ORM - uses transparent Structure - DB - Structure translation so no need to worry about DB data much
 * REST API - simple way to communicate (Basic Auth + TLS transport included) and generated out of OpenAPI specs
 * Drivers - can work with any kind of resources (VMWare Fusion for MacOS, docker... But overall it's able to manage clouds & HW as well)
-* Simple start - just 2 TCP ports (API & DB sync) & drivers additional configs if needed
+* Simple start - just a TCP port (API) & drivers additional configs if needed
 * Modular - easy to replace components with your own implementation
-* Secure - SSL certificates and API keys to easy access the functionality
+* Secure - SSL certificates and API keys to securely access the functionality
 * Built-in proxy with allowlists - for proper sandboxing of the environments, business continuity and nice load distribution
 
 [[img/Aquarium_Fish-application_parts.png|alt=Aquarium Fish - Application parts]]
@@ -24,7 +24,7 @@ When cluster receives the Resource request (Application) - each node solves a ta
 
 Also node maintains the Resources in order to quickly respond on the request. For example cluster finds out that xcode12.2 label is in high demand right now, so some nodes can predict it and start in advance to rapidly handle the request. Still way to go - but not that hard to implement as you think.
 
-The common usage path is (check the [example scripts](https://github.com/adobe/aquarium-fish/blob/main/docs/openapi.yaml) here):
+The common usage path is (check the [example scripts](https://github.com/adobe/aquarium-fish/blob/main/examples) here):
 
 * **Run Fish cluster** - just run the required amount of nodes on the available pool of machines (or just one machine) and join them together. You can run one node as a seed and join the others to this first node - cluster will be formed automatically.
 * **Create Label** - labels stores the environment description, so you can be sure that the specified label is exactly what you need. Labels are immutable, but you can create another version of the label.

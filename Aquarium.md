@@ -1,4 +1,4 @@
-Aquarium was born as an experiment over completely distributed and heterogeneous system to manage the organization resources. It mostly serves the purpose of internal cloud without binding to hardware and executed as userspace application to dynamically allocate the resources needed by the organization.
+Aquarium was born as an experiment over completely distributed and heterogeneous system to manage an organization resources. It mostly serves the purpose of internal cloud without binding to hardware and executed as userspace application to dynamically allocate the resources needed by the organization.
 
 ## Components
 
@@ -8,7 +8,7 @@ Aquarium was born as an experiment over completely distributed and heterogeneous
 
 ## A bit of history
 
-Initially we had a huge demand for the stability of Build/Release infrastructure. The organizations have a huge issue of "how to manage the resources", because usually it's too complicated to setup the environment and maintain it to quickly share the compute resources between the teams. It's particularly hard to manage the build systems, because they are heterogeneous (hello MacOS) and needs as much compute power as possible without much overhead. As a result of conversations the requirements was defined:
+Initially we had a huge demand for the stability of Build/Release infrastructure. Organizations have a huge issue of "how to manage the resources", because usually it's too complicated to setup the environment and maintain it to quickly share the compute resources between the teams. It's particularly hard to manage the build systems, because they are heterogeneous (hello MacOS & Windows) and needs as much compute power as possible without much overhead. As a result of conversations the requirements was defined:
 
 * Save the build environment for releases and ensure they are buildable for 10+ years
    > Jenkins will be able to make sure we still can build the old releases we have to support for the government contracts.
@@ -31,9 +31,9 @@ So the first step was to build the images and after that separate Jenkins server
 
 ### [Aquarium Bait](https://github.com/adobe/aquarium-bait)
 
-[Aquarium Bait](https://github.com/adobe/aquarium-bait) was the first part of the Aquarium system developed in order to test the optimal ways of building the stable and reliable environments for Build/Release purposes. For sure configuration management showed its teeth by making the maintenance of the huge pool of machines unbearable. This is not how we wanted to see the future, so first of all found the root cause - complexity of those scripts are coming from the *unknown state* of the original system. So it tries to maintain the system state without knowing the previous state which is ridiculous idea.
+[Aquarium Bait](https://github.com/adobe/aquarium-bait) was the first part of the Aquarium system developed in order to test the optimal ways of building the stable and reliable environments for Build/Release purposes. For sure configuration management showed its teeth by making the maintenance of the huge pool of machines unbearable. This is not how we wanted to see the future, so first of all found the root cause - complexity of those scripts are coming from the *unknown state* of the original system. So it tries to maintain the system state without knowing the previous state which by definition is ridiculous idea.
 
-The layered images actually solves this issue with unknown state, because the configuration scripts executed just one time (duting the build) and on the well-known state.
+The layered images actually solves this issue with unknown state, because the configuration scripts executed just one time (during the build) and on the well-known state.
 
 For the PoC we chosen VMWare VMX (Fusion/Workstation) due to the next reasons:
 
@@ -54,11 +54,11 @@ The implementation took a while and was mostly aimed to layering of the images o
 
 ### [Aquarium Fish](https://github.com/adobe/aquarium-fish)
 
-[Aquarium Fish](https://github.com/adobe/aquarium-fish) was the second step, because it needs the images to operate on. We found that to create the completely distributed system we need some sort of internal database and [DQlite](https://github.com/canonical/dqlite) was seen as a good option. Golang was chosen because of the available bindings to dqlite, no GIL, wide range of available packages and ability to compile one binary.
+[Aquarium Fish](https://github.com/adobe/aquarium-fish) was the second step, because it needs the images to operate on. We found that to create the completely distributed system we need some sort of internal database and [DQlite](https://github.com/canonical/dqlite) was seen as a good option to not deal with the implementation of cluster algorithms. Unfortunately due to it's C-nature and limits in different OS support DQLite was replaced by Go-based SQLite with custom cluster sync system. Golang was chosen because of the available bindings to dqlite, no GIL, wide range of available packages and ability to compile one binary.
 
 The database object model was designed to serve the distributed cluster requirements and to fulfill the Aquarium goals. For example Labels was come from Jenkins (it uses labels to identify the agents capabilities and properly distribute the workloads), they are become the versioned environment definitions, with strict images versions, to survive in time (~10y) and serve the old pipelines the same way. Decision making engine was based on cluster voting to get the consensus on who will execute the workload.
 
-The system quickly absorbed the best design patterns (ORM, OpenAPI, plugins, ...) and become a quite compact daemon with an attempt to become a sandboxing solution for the dynamic environments, which gives an answer to the regular security question "do we need to strictly control what's executed on the environment?" and the answer is "NO, it's easier to sandbox the executable code, allow it a limited controlled access to the required services and destroy the environment afterwards".
+The system quickly absorbed the best design patterns (ORM, OpenAPI, plugins, ...) and become a quite compact userspace service with an attempt to become a sandboxing solution for the dynamic environments, which gives an answer to the regular security question "do we need to strictly control what's executed on the environment?" and the answer is "NO, it's easier to sandbox the executable code, allow it a limited controlled access to the required services and destroy the environment afterwards".
 
 ### [Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins)
 
