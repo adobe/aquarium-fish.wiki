@@ -29,26 +29,31 @@ drivers:
 
 ### Account configuration:
 
-The account user should have access to EC2::Full and KMS::ListAliases. EC2 could be reduced down to a number of permissions but for that it's better to check the used requests in aws driver sources or use AWS IAM Access Advisor to remove unused permissions:
+EC2 user needs not much permissions, but it's always a good idea to check the used requests in `aws driver` sources or use AWS IAM Access Advisor to remove unused permissions:
 ```
-EC2::CreateImage            # Needed only to create images by Aquarium Bait
-EC2::CreateKeyPair          # Needed only to create images by Aquarium Bait
-EC2::CreateSnapshots
-EC2::CreateTags
-EC2::DeleteKeyPair          # Needed only to create images by Aquarium Bait
-EC2::DescribeImages
-EC2::DescribeInstances
-EC2::DescribeRegions        # Needed only to create images by Aquarium Bait
-EC2::DescribeSecurityGroups
-EC2::DescribeSnapshots
-EC2::DescribeSubnets
+EC2::CreateSnapshots        # To create snapshots of the disks - for caching
+EC2::CreateTags             # Tag the resources we own like instances, volumes & snapshots - very useful
+EC2::DescribeHosts          # Get info about the available dedicated hosts to use them for mac or whatever
+EC2::DescribeImages         # Get info about the available images and find their ID's
+EC2::DescribeInstances      # List the running instances
+EC2::DescribeSecurityGroups # To locate the security group by name or ID
+EC2::DescribeSnapshots      # To list the snapshots and their tags and find the latest ID
+EC2::DescribeSubnets        # To find the subnet ID
+EC2::DescribeVpcs           # To locate the vpc ID by tag
+EC2::RunInstances           # Run instance duh
+EC2::StopInstances          # To make a safe snapshot after the instance shutdown
+EC2::TerminateInstances     # Terminate instances duh
+KMS::ListAliases            # Find the kms key ID by alias
+ServiceQuotas::ListServiceQuotas # Determine the limits for the project to identify the capacity
+```
+* Aquarium-Bait only required:
+```
+EC2::CreateImage
+EC2::CreateKeyPair
+EC2::DeleteKeyPair
+EC2::DescribeRegions
+EC2::GetPasswordData
 EC2::DescribeVolumes
-EC2::DescribeVpcs
-EC2::GetPasswordData        # Needed only to create images by Aquarium Bait
-EC2::RunInstances
-EC2::StopInstances          # Needed only to create images by Aquarium Bait
-EC2::TerminateInstances
-KMS::ListAliases
 ```
 
 ## Label definition
