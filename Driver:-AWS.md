@@ -70,7 +70,7 @@ definition:
   userdata_format: string  # Empty if not needed or "json", "env", "ps1" to store the metadata in instance userdata field
   userdata_prefix: string  # Could be used with "env" or "ps1" format to add some prefix to each flattened key of the metadata
 
-  requirements:
+  resources:
     cpu:     uint    # Amount of CPUs (threads), not used and defined in `instance_type`
     ram:     uint    # Amount of memory (in GB), not used and defined in `instance_type`
     network: string  # Empty, VPC ID, Subnet ID or Tag:Value of vpc/subnet, if empty - will use default VPC, if VPC - will use the underused subnet of it
