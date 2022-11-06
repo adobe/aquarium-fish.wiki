@@ -22,6 +22,8 @@ drivers:
     cfg:
       docker_path: string  # Absolute path to the `docker` executable binary, located automatically if it's in PATH
 
+      is_remote: bool  # In case the docker client does not use the local node resources
+
       images_path:    string  # Abs/rel path to the directory where images will be downloaded and located, by default `$CWD/fish_docker_images`
       workspace_path: string  # Abs/rel path to the directory where the disks will be placed, by default `$CWD/fish_docker_workspace`
 
@@ -38,7 +40,7 @@ definition:
   images: map    # Contains the locations of images to use
     <name>: <url>
     ...
-  requirements:
+  resources:
     cpu:   uint  # Amount of CPUs (threads) required for the environment
     ram:   uint  # Amount of memory (in GB) required for the environment
     disks: map   # The disks to create/use in the VM
