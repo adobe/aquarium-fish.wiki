@@ -58,7 +58,7 @@ definition:
   images: map     # Contains the locations of images to use
     <name>: <url>
     ...
-  requirements:
+  resources:
     cpu:   uint  # Amount of CPUs (threads) required for the environment
     ram:   uint  # Amount of memory (in GB) required for the environment
     disks: map   # The disks to create/use in the VM
