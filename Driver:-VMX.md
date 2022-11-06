@@ -25,6 +25,24 @@ drivers:
       images_path:    string  # Abs/rel path to the directory where images will be downloaded and located, by default `$CWD/fish_vmx_images`
       workspace_path: string  # Abs/rel path to the directory where the VM's and disks will be placed, by default `$CWD/fish_vmx_workspace`
 
+      # Alter allows you to control how much resources will be used:
+      # * Negative (<0) value will alter the total resource count before provisioning so you will be
+      #   able to save some resources for the host system (recommended -2 for CPU and -10240 for RAM
+      #   for disk caching)
+      # * Positive (>0) value could also be available (but check it in your vmware dist in advance)
+      #   Please be careful here - noone wants the VM to fail allocation because of that...
+      cpu_alter: int  # 0 do nothing, <0 reduces number available CPUs, >0 increases it (dangerous)
+      ram_alter: int  # 0 do nothing, <0 reduces amount of available RAM (MB), >0 increases it (dangerous)
+
+      # Overbook options allows tenants to reuse the resources
+      # It will be used only when overbook is allowed by the tenants. It works by just adding those
+      # amounts to the existing total before checking availability. For example if you have 16CPU
+      # and want to run 2 tenants with requirement of 14 CPUs each - you can put 12 in CpuOverbook -
+      # to have virtually 28 CPUs. 3rd will not be running because 2 tenants will eat all 28 virtual
+      # CPUs. Same applies to the RamOverbook.
+      cpu_overbook: uint  # How much CPUs could be reused by multiple tenants
+      cpu_overbook: uint  # How much RAM (MB) could be reused by multiple tenants
+
       download_user:     string  # User used to download the images (from artifact storage), uses HTTP Basic Auth
       download_password: string  # Password for the user
 
@@ -36,8 +54,8 @@ drivers:
 Describes the available options of the driver label definition:
 ```yaml
 definition:
-  image: string  # Name of the main image in the `images` list to run
-  images: map    # Contains the locations of images to use
+  image:  string  # Name of the main image in the `images` list to run
+  images: map     # Contains the locations of images to use
     <name>: <url>
     ...
   requirements:
@@ -49,6 +67,11 @@ definition:
         type:  string  # Filesystem type to format the new disk into, available: "hfs+", "exfat", "fat32"
         size:  uint    # The size of the disk (in GB)
         reuse: bool    # Will mark this disk to stay after the resource is destroyed, WARN: can't be used by multiple VMs for now
+
+    # The modificators to simultaneous execution
+    multitenancy: bool  # Tolerate to run along with the others
+    cpu_overbook: bool  # Tolerate to CPU overbooking
+    mem_overbook: bool  # Tolerate to RAM overbooking
 ```
 
 ## Examples:
