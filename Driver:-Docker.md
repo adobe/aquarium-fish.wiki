@@ -49,6 +49,11 @@ definition:
         type:  string  # Filesystem type to format the new disk into, available: "dir", "hfs+", "exfat", "fat32"
         size:  uint    # The size of the disk (in GB), "dir" type will not restrict the amount of space for the resource
         reuse: bool    # Will mark this disk to stay after the resource is destroyed, WARN: can't be used by multiple containers for now
+
+    # The modificators to simultaneous execution
+    multitenancy: bool  # Tolerate to run along with the others
+    cpu_overbook: bool  # Tolerate to CPU overbooking
+    mem_overbook: bool  # Tolerate to RAM overbooking
 ```
 
 ## Examples:
