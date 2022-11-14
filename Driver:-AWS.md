@@ -31,29 +31,21 @@ drivers:
 
 EC2 user needs not much permissions, but it's always a good idea to check the used requests in `aws driver` sources or use AWS IAM Access Advisor to remove unused permissions:
 ```
-EC2::CreateSnapshots        # To create snapshots of the disks - for caching
-EC2::CreateTags             # Tag the resources we own like instances, volumes & snapshots - very useful
-EC2::DescribeHosts          # Get info about the available dedicated hosts to use them for mac or whatever
-EC2::DescribeImages         # Get info about the available images and find their ID's
-EC2::DescribeInstances      # List the running instances
-EC2::DescribeSecurityGroups # To locate the security group by name or ID
-EC2::DescribeSnapshots      # To list the snapshots and their tags and find the latest ID
-EC2::DescribeSubnets        # To find the subnet ID
-EC2::DescribeVpcs           # To locate the vpc ID by tag
-EC2::RunInstances           # Run instance duh
-EC2::StopInstances          # To make a safe snapshot after the instance shutdown
-EC2::TerminateInstances     # Terminate instances duh
-KMS::ListAliases            # Find the kms key ID by alias
-ServiceQuotas::ListServiceQuotas # Determine the limits for the project to identify the capacity
-```
-* Aquarium-Bait only required:
-```
-EC2::CreateImage
-EC2::CreateKeyPair
-EC2::DeleteKeyPair
-EC2::DescribeRegions
-EC2::GetPasswordData
-EC2::DescribeVolumes
+ec2:CreateSnapshots         # To create snapshots of the disks - for caching
+ec2:CreateTags              # Tag the resources we own like instances, volumes & snapshots - very useful
+ec2:DescribeHosts           # Get info about the available dedicated hosts to use them for mac or whatever
+ec2:DescribeImages          # Get info about the available images and find their ID's
+ec2:DescribeInstances       # List the running instances
+ec2:DescribeSecurityGroups  # To locate the security group by name or ID
+ec2:DescribeSnapshots       # To list the snapshots and their tags and find the latest ID
+ec2:DescribeSubnets         # To find the subnet ID
+ec2:DescribeVolumes         # Locate volumes to connect
+ec2:DescribeVpcs            # To locate the vpc ID by tag
+ec2:RunInstances            # Run instance duh
+ec2:StopInstances           # To make a safe snapshot after the instance shutdown
+ec2:TerminateInstances      # Terminate instances duh
+kms:ListAliases             # Find the kms key ID by alias
+servicequotas:ListServiceQuotas # Determine the limits for the project to identify the capacity
 ```
 
 ## Label definition
@@ -83,6 +75,20 @@ definition:
         clone: string  # Disk Snapshot ID/Tag:Value to use as a source disk
 ```
 *NOTICE*: You can use names or tags where it's possible only if the owner is the same as the project for security reasons.
+
+## Available ApplicationTask's
+
+AWS driver supports the next tasks that could be executed during the instance runtime:
+
+### Task: `snapshot`
+
+Takes snapshot of the instance disks.
+
+* options:
+   * `full:bool` - with full=true will also create a snapshot of the root (image) disk
+* when:
+   * `ALLOCATED` - execute any time during ALLOCATED status, be careful to make sure you synced disks you want to snapshot, otherwise it's risky to get not completed data in the snapshot.
+   * `DEALLOCATE`, `RECALLED` - executes after ALLOCATED changed to those statuses, but before the actual termination procedures. It will soft-stop the instance, so you can be sure the data on the disks will be consistent.
 
 ## Examples:
 
