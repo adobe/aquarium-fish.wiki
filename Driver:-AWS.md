@@ -48,7 +48,7 @@ kms:ListAliases             # Find the kms key ID by alias
 servicequotas:ListServiceQuotas # Determine the limits for the project to identify the capacity
 ```
 
-## Label options
+## Label definition
 
 Describes the available options of the driver label definition:
 ```yaml
