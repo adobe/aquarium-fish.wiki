@@ -54,6 +54,7 @@ Describes the available options of the driver label definition:
 ```yaml
 definition:
   driver: aws
+
   options:
     image:          string  # EC2 AMI ID/Name (not a tag) you want to use as image for the instance
     instance_type:  string  # EC2 instance type, [AWS Instance Types](https://aws.amazon.com/ec2/instance-types/)
