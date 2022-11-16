@@ -54,10 +54,14 @@ drivers:
 Describes the available options of the driver label definition:
 ```yaml
 definition:
-  image: string  # Name of the main image in the `images` list to run
-  images: map    # Contains the locations of images to use
-    <name>: <url>
-    ...
+  driver: docker
+
+  options:
+    image: string  # Name of the main image in the `images` list to run
+    images: map    # Contains the locations of images to use
+      <name>: <url>
+      ...
+
   resources:
     cpu:   uint  # Amount of CPUs (threads) required for the environment
     ram:   uint  # Amount of memory (in GB) required for the environment
