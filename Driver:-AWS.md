@@ -48,19 +48,21 @@ kms:ListAliases             # Find the kms key ID by alias
 servicequotas:ListServiceQuotas # Determine the limits for the project to identify the capacity
 ```
 
-## Label definition
+## Label options
 
 Describes the available options of the driver label definition:
 ```yaml
 definition:
-  image:          string  # EC2 AMI ID/Name (not a tag) you want to use as image for the instance
-  instance_type:  string  # EC2 instance type, [AWS Instance Types](https://aws.amazon.com/ec2/instance-types/)
-  security_group: string  # EC2 VPC Security group ID/Name (not a tag) to attach to the instance
-  tags:           map     # EC2 Tags to add during instance creation
-  encrypt_key:    string  # KMS Key ID or Alias in format "alias/<name>" for newly created disks
+  driver: aws
+  options:
+    image:          string  # EC2 AMI ID/Name (not a tag) you want to use as image for the instance
+    instance_type:  string  # EC2 instance type, [AWS Instance Types](https://aws.amazon.com/ec2/instance-types/)
+    security_group: string  # EC2 VPC Security group ID/Name (not a tag) to attach to the instance
+    tags:           map     # EC2 Tags to add during instance creation
+    encrypt_key:    string  # KMS Key ID or Alias in format "alias/<name>" for newly created disks
 
-  userdata_format: string  # Empty if not needed or "json", "env", "ps1" to store the metadata in instance userdata field
-  userdata_prefix: string  # Could be used with "env" or "ps1" format to add some prefix to each flattened key of the metadata
+    userdata_format: string  # Empty if not needed or "json", "env", "ps1" to store the metadata in instance userdata field
+    userdata_prefix: string  # Could be used with "env" or "ps1" format to add some prefix to each flattened key of the metadata
 
   resources:
     cpu:     uint    # Amount of CPUs (threads), not used and defined in `instance_type`
