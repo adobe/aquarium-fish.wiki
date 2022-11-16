@@ -76,6 +76,8 @@ definition:
         label: string  # Additional tags in format "<tag_key>:<tag_value>,..." - empty by default
         size:  uint    # Size of the new disk (in GB), raw disk will be created
         clone: string  # Disk Snapshot ID/Tag:Value to use as a source disk
+
+    lifetime: duration  # Lifetime of the Resource in "1h2m3s" format. If "" or "0" - then default will be used, if negative - no timeout.
 ```
 *NOTICE*: You can use names or tags where it's possible only if the owner is the same as the project for security reasons.
 
