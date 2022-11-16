@@ -76,6 +76,8 @@ definition:
     multitenancy: bool  # Tolerate to run along with the others
     cpu_overbook: bool  # Tolerate to CPU overbooking
     mem_overbook: bool  # Tolerate to RAM overbooking
+
+    lifetime: duration  # Lifetime of the Resource in "1h2m3s" format. If "" or "0" - then default will be used, if negative - no timeout.
 ```
 
 ## Examples:
