@@ -27,12 +27,12 @@ drivers:
 
       # Alter allows you to control how much resources will be used:
       # * Negative (<0) value will alter the total resource count before provisioning so you will be
-      #   able to save some resources for the host system (recommended -2 for CPU and -10240 for RAM
+      #   able to save some resources for the host system (recommended -2 for CPU and -10 for RAM
       #   for disk caching)
       # * Positive (>0) value could also be available (but check it in your vmware dist in advance)
       #   Please be careful here - noone wants the VM to fail allocation because of that...
       cpu_alter: int  # 0 do nothing, <0 reduces number available CPUs, >0 increases it (dangerous)
-      ram_alter: int  # 0 do nothing, <0 reduces amount of available RAM (MB), >0 increases it (dangerous)
+      ram_alter: int  # 0 do nothing, <0 reduces amount of available RAM (GB), >0 increases it (dangerous)
 
       # Overbook options allows tenants to reuse the resources
       # It will be used only when overbook is allowed by the tenants. It works by just adding those
@@ -41,7 +41,7 @@ drivers:
       # to have virtually 28 CPUs. 3rd will not be running because 2 tenants will eat all 28 virtual
       # CPUs. Same applies to the RamOverbook.
       cpu_overbook: uint  # How much CPUs could be reused by multiple tenants
-      ram_overbook: uint  # How much RAM (MB) could be reused by multiple tenants
+      ram_overbook: uint  # How much RAM (GB) could be reused by multiple tenants
 
       download_user:     string  # User used to download the images (from artifact storage), uses HTTP Basic Auth
       download_password: string  # Password for the user
