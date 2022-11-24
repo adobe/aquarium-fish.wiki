@@ -46,6 +46,7 @@ ec2:StopInstances           # To make a safe snapshot after the instance shutdow
 ec2:TerminateInstances      # Terminate instances duh
 kms:ListAliases             # Find the kms key ID by alias
 servicequotas:ListServiceQuotas # Determine the limits for the project to identify the capacity
+servicequotas:ListAWSDefaultServiceQuotas # Determine the limits for the project to identify the capacity
 ```
 
 ## Label definition
