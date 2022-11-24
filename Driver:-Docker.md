@@ -43,7 +43,7 @@ drivers:
       # to have virtually 28 CPUs. 3rd will not be running because 2 tenants will eat all 28 virtual
       # CPUs. Same applies to the RamOverbook.
       cpu_overbook: uint  # How much CPUs could be reused by multiple tenants
-      cpu_overbook: uint  # How much RAM (MB) could be reused by multiple tenants
+      ram_overbook: uint  # How much RAM (MB) could be reused by multiple tenants
 
       download_user:     string  # User used to download the images (from artifact storage), uses HTTP Basic Auth
       download_password: string  # Password for the user
