@@ -16,7 +16,7 @@ The components of the Aquarium Fish are packed to single binary for each support
 * Secure - SSL certificates and API keys to securely access the functionality
 * Built-in proxy with allowlists - for proper sandboxing of the environments, business continuity and nice load distribution
 
-[[img/Aquarium_Fish-application_parts.png|alt=Aquarium Fish - Application parts]]
+[[img/Aquarium_Fish-application_parts.svg|alt=Aquarium Fish - Application parts]]
 
 ## General usage
 
@@ -39,4 +39,4 @@ If you want to know better about the internal resources - definitely worth to re
 
 The next schema shows how the cluster interacts with each node, which interfaces are exposed and how the node are looks inside:
 
-[[img/Aquarium_Fish-network_schema.png|alt=Aquarium Fish - Network schema]]
+[[img/Aquarium_Fish-network_schema.svg|alt=Aquarium Fish - Network schema]]

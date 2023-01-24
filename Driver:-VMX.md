@@ -4,6 +4,13 @@ The driver was created to run virtual machines using VMware Fusion/Workstation s
 feature of it - that it allows the unified way to create VM image and run it on any kind of OS you
 have and maintain the unified images library across all your local resources (lin/win/mac).
 
+## How it works?
+
+[[img/Aquarium_Fish-how_vmx_driver_manages_resource.svg|alt=How Docker driver works?]]
+
+VMX driver uses Fusion/Workstation to supi-up the VM's right on the Fish node machine. So make sure
+VMware Fusion/Workstation is installed properly.
+
 ## Usage
 
 To use the driver you need:

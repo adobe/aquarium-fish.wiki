@@ -4,6 +4,13 @@ Docker is relatively easy and quick way to run linux environments on any of your
 better to use Linux hosts (as it meant to be), but could also work well with Mac and Win docker
 installations.
 
+## How it works?
+
+[[img/Aquarium_Fish-how_docker_driver_manages_resource.svg|alt=How Docker driver works?]]
+
+Docker could be both local or remote driver - but in both cases you will need docker utility to be
+installed and in remote config you will need to setup it properly to use the remote docker server.
+
 ## Usage
 
 To use the driver you need:

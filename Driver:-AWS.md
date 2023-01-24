@@ -5,6 +5,13 @@ resources you can borrow the resources from outside. It needs some additional pr
 integrate those instances to your infrastructure to work similarly as the local envs, but sometimes
 it worth it.
 
+## How it works?
+
+[[img/Aquarium_Fish-how_aws_driver_manages_resource.svg|alt=How Aquarium works?]]
+
+Like any other remote driver - this one doesn't consume your Fish node machine resources, but uses
+the cloud resources to spin-up the environments.
+
 ## Usage
 
 To use the driver you need:

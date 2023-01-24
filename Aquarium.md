@@ -6,6 +6,16 @@ Aquarium was born as an experiment over completely distributed and heterogeneous
 * [Aquarium Fish](https://github.com/adobe/aquarium-fish) - resource management daemon
 * [Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins) - plugin for Jenkins
 
+## How it works?
+
+[[img/Aquarium-how_aquarium_works.svg|alt=How Aquarium works?]]
+
+Aquarium just takes all the resource management operations on it's shoulders, so no more worries from your builds scheduler and the other workers-hungry systems.
+
+[[img/Aquarium-how_aquarium_manages_resource.svg|alt=How Aquarium manages resource?]]
+
+In simple description - you need to pair the Aquarium cluster of individual Fish nodes via plugin or some other wrapper of simple Aquarium API and it will send the required requests to provide the scheduler system the required resource. When resource is not needed anymore the same plugin will destroy the resource (or it will be destroyed by the Aquarium itself by timeout).
+
 ## A bit of history
 
 Initially we had a huge demand for the stability of Build/Release infrastructure. Organizations have a huge issue of "how to manage the resources", because usually it's too complicated to setup the environment and maintain it to quickly share the compute resources between the teams. It's particularly hard to manage the build systems, because they are heterogeneous (hello MacOS & Windows) and needs as much compute power as possible without much overhead. As a result of conversations the requirements was defined:
