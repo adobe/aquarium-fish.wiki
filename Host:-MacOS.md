@@ -37,11 +37,9 @@ The commands are executed through SSH as root on MacOS 11 x64. Make sure you kno
    chown _aquarium-fish:_aquarium-fish /opt/aquarium-fish/ws
    ```
 
-4. Copy aquarium-fish binary to the right place:
+4. Unpack aquarium-fish binary to the right place:
    ```sh
-   tar xf aquarium-fish-v*.darwin_amd64.tar.xz
-   mv aquarium-fish /opt/aquarium-fish/aquarium-fish
-   chmod +x /opt/aquarium-fish/aquarium-fish
+   tar -C /opt/aquarium-fish --no-same-owner -xf aquarium-fish-v*.darwin_amd64.tar.xz
    ```
 
 5. Create config file to define the node:
