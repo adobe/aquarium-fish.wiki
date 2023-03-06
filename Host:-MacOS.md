@@ -133,7 +133,7 @@ The commands are executed through SSH as root on MacOS 11 x64. Make sure you kno
 8. Start the service and enable for autostart:
    ```sh
    launchctl bootstrap system /Library/LaunchDaemons/aquarium-fish.plist
-   launchctl enable /Library/LaunchDaemons/aquarium-fish.plist
+   launchctl enable system/aquarium-fish
    ```
 
 9. (optional) Check the service is running ok:
