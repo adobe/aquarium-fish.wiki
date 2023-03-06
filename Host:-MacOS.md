@@ -77,17 +77,16 @@ The commands are executed through SSH as root on MacOS 11 x64. Make sure you kno
    <plist version="1.0">
    <dict>
        <key>Label</key>
-       <string>aquarium.fish</string>
+       <string>aquarium-fish</string>
 
        <key>UserName</key>
        <string>_aquarium-fish</string>
        <key>GroupName</key>
        <string>_aquarium-fish</string>
 
-       <key>Program</key>
-       <string>/opt/aquarium-fish/aquarium-fish</string>
        <key>ProgramArguments</key>
        <array>
+           <string>/opt/aquarium-fish/aquarium-fish</string>
            <string>--timestamp</string>
            <string>false</string>
            <string>-c</string>
@@ -103,8 +102,19 @@ The commands are executed through SSH as root on MacOS 11 x64. Make sure you kno
        <true/>
        <key>KeepAlive</key>
        <true/>
-       <key>NumberOfFiles</key>
-       <integer>10240</integer>
+
+       <key>SoftResourceLimits</key>
+       <dict>
+           <!-- Helps with images unpacking and running workload -->
+           <key>NumberOfFiles</key>
+           <integer>65536</integer>
+       </dict>
+       <key>HardResourceLimits</key>
+       <dict>
+           <!-- Helps with images unpacking and running workload -->
+           <key>NumberOfFiles</key>
+           <integer>131072</integer>
+       </dict>
 
        <key>StandardOutPath</key>
        <string>/opt/aquarium-fish/fish.log</string>
@@ -114,18 +124,19 @@ The commands are executed through SSH as root on MacOS 11 x64. Make sure you kno
    </plist>
    ```
    ```sh
-   vim /Library/LaunchDaemons/aquarium.fish.plist 
+   vim /Library/LaunchDaemons/aquarium-fish.plist 
    touch /opt/aquarium-fish/fish.log
    chown root:_aquarium-fish /opt/aquarium-fish/fish.log
    chmod 660 /opt/aquarium-fish/fish.log
    ```
 
-8. Enable for autostart and start the service:
+8. Start the service and enable for autostart:
    ```sh
-   launchctl load /Library/LaunchDaemons/aquarium.fish.plist
+   launchctl bootstrap system /Library/LaunchDaemons/aquarium-fish.plist
+   launchctl enable /Library/LaunchDaemons/aquarium-fish.plist
    ```
 
 9. (optional) Check the service is running ok:
    ```sh
-   launchctl list | grep aquarium
+   tail -f /opt/aquarium-fish/fish.log
    ```
