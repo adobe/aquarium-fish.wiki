@@ -87,8 +87,6 @@ The commands are executed through SSH as root on MacOS 11 x64. Make sure you kno
        <key>ProgramArguments</key>
        <array>
            <string>/opt/aquarium-fish/aquarium-fish</string>
-           <string>--timestamp</string>
-           <string>false</string>
            <string>-c</string>
            <string>/opt/aquarium-fish/config.yml</string>
        </array>
