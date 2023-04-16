@@ -70,6 +70,10 @@ definition:
       ...
 
   resources:
+    node_filter: list  # List of the Fish Node identifiers, which allow to select the appropriate node for execution. Could use wildcards from path.Match
+      - string
+      - ...
+
     cpu:   uint  # Amount of CPUs (threads) required for the environment
     ram:   uint  # Amount of memory (in GB) required for the environment
     disks: map   # The disks to create/use in the VM
