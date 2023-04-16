@@ -6,9 +6,9 @@ have and maintain the unified images library across all your local resources (li
 
 ## How it works?
 
-[[img/Aquarium_Fish-how_vmx_driver_manages_resource.svg|alt=How Docker driver works?]]
+[[img/Aquarium_Fish-how_vmx_driver_manages_resource.svg|alt=How VMX driver works?]]
 
-VMX driver uses Fusion/Workstation to supi-up the VM's right on the Fish node machine. So make sure
+VMX driver uses Fusion/Workstation to start-up the VM's right on the Fish node machine. So make sure
 VMware Fusion/Workstation is installed properly.
 
 ## Usage
