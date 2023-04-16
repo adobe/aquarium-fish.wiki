@@ -7,7 +7,7 @@ it worth it.
 
 ## How it works?
 
-[[img/Aquarium_Fish-how_aws_driver_manages_resource.svg|alt=How Aquarium works?]]
+[[img/Aquarium_Fish-how_aws_driver_manages_resource.svg|alt=How AWS driver works?]]
 
 Like any other remote driver - this one doesn't consume your Fish node machine resources, but uses
 the cloud resources to spin-up the environments.
