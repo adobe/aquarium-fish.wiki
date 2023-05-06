@@ -18,7 +18,7 @@ For that it needs additional sudo/runas permissions, so make sure you setup them
 
 To use the driver you need:
 * Setup the sudo/runas permissions:
-   * MacOS: Modify sudoers by saving the next content using `sudo visudo /etc/sudoers.d/aquarium-fish-driver-native`
+   * MacOS: Modify sudoers by saving the next content using `sudo visudo /etc/sudoers.d/aquarium-fish-driver-native`. Please create /etc/sudoers.d directory if it does not exist.
       ```sudoers
       # Configuration allows aquarium-fish to run native driver
       # Here _aquarium-fish - is user, for other things please check `man sudoers`
