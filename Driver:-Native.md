@@ -122,6 +122,6 @@ None
 ## Examples:
 
 * Create Label:
-  * [example/create_label-aws-ubuntu2004.sh](../blob/main/example/create_label-native-mac12-ci.sh)
+  * [example/create_label-native-mac12-ci.sh](../blob/main/example/create_label-native-mac12-ci.sh)
 * Run application:
-  * [example/run_application-aws-ubuntu2004.sh](../blob/main/example/run_application-native-mac12-ci.sh)
+  * [example/run_application-native-mac12-ci.sh](../blob/main/example/run_application-native-mac12-ci.sh)
