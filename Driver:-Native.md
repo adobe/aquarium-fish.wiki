@@ -82,7 +82,7 @@ drivers:
 Describes the available options of the driver label definition:
 ```yaml
 definition:
-  driver: docker
+  driver: native
 
   options:
     images: list  # Contains the locations of images to use
