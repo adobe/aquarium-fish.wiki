@@ -19,7 +19,7 @@ For that it needs additional sudo/runas permissions, so make sure you setup them
 To use the driver you need:
 * Setup the sudo/runas permissions:
    * MacOS:
-      1. On modern MacOS you will need to set `Full Disk Access` for aquarium-fish binary, otherwise it will be unable to delete the user and will fail with next message during verification on startup:
+      1. On modern MacOS you will need to set `Full Disk Access` for aquarium-fish binary, otherwise it will be unable to delete the user and will fail with next message during verification on startup ([PR#57 comment](https://github.com/adobe/aquarium-fish/pull/57#issuecomment-1961892634)):
          ```
          2024/02/23 10:45:35 ERROR:	Native: Unable to delete user: Native: Command exited with error: exit status 40: <main> delete status: eDSPermissionError
          <dscl_cmd> DS Error: -14120 (eDSPermissionError)
