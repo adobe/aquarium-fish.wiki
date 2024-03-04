@@ -58,9 +58,23 @@ Describes the driver options in the `drivers` section in the aquarium-fish confi
 drivers:
   - name: native
     cfg:
+      su_path:        string  # Path to the su (login as user) binary
       sudo_path:      string  # Path to the sudo (privilege escalation) binary
+      sh_path:        string  # Path to the sh (simple user shell) binary
+      tar_path:       string  # Path to the tar (unpacking images) binary
+      mount_path:     string  # Path to the mount (list of mounted volumes) binary
+      chown_path:     string  # Path to the chown (change file/dir ownership) binary
+      chmod_path:     string  # Path to the chmod (change file/dir access) binary
+      killall_path:   string  # Path to the killall (send signals to multiple processes) binary
+      rm_path:        string  # Path to the rm (cleanup after execution) binary
+
       images_path:    string  # Abs/rel path to the directory where images will be downloaded and cached, by default `$CWD/fish_native_images`
       workspace_path: string  # Abs/rel path to the directory where the disks will be placed, by default `$CWD/fish_native_workspace`
+
+      dscl_path:          string  # Path to the dscl (macos user control) binary
+      hdiutil_path:       string  # Path to the hdiutil (macos images create/mount/umount) binary
+      mdutil_path:        string  # Path to the mdutil (macos disable indexing for disks) binary
+      createhomedir_path: string  # Path to the createhomedir (macos create/prefill user directory) binary
 
       # Alter allows you to control how much resources will be used:
       # * Negative (<0) value will alter the total resource count before provisioning so you will be
