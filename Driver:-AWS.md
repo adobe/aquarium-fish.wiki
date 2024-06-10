@@ -59,9 +59,10 @@ drivers:
 
 EC2 user needs not much permissions, but it's always a good idea to check the used requests in `aws driver` sources or use AWS IAM Access Advisor to remove unused permissions:
 ```
+ec2:AllocateHosts           # Used in dedicated pool to create new dedicate hosts
 ec2:CreateSnapshots         # To create snapshots of the disks - for caching
 ec2:CreateTags              # Tag the resources we own like instances, volumes & snapshots - very useful
-ec2:DescribeHosts           # Get info about the available dedicated hosts to use them for mac or whatever
+ec2:DescribeHosts           # Get info about the available dedicated hosts to use them during Allocation, also used in dedicated pool for management
 ec2:DescribeImages          # Get info about the available images and find their ID's
 ec2:DescribeInstances       # List the running instances
 ec2:DescribeSecurityGroups  # To locate the security group by name or ID
@@ -69,6 +70,7 @@ ec2:DescribeSnapshots       # To list the snapshots and their tags and find the 
 ec2:DescribeSubnets         # To find the subnet ID
 ec2:DescribeVolumes         # Locate volumes to connect
 ec2:DescribeVpcs            # To locate the vpc ID by tag
+ec2:ReleaseHosts            # Used in dedicated pool to release dedicated hosts
 ec2:RunInstances            # Run instance duh
 ec2:StopInstances           # To make a safe snapshot after the instance shutdown
 ec2:TerminateInstances      # Terminate instances duh
