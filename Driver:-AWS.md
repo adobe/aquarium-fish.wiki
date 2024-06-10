@@ -33,7 +33,7 @@ drivers:
       account_ids:   []string  # Trusted account IDs to filter vpc, subnet, sg, images, snapshots... Default is the same as creds account
       instance_tags: map       # Instance tags to use when this node provision them (to identify the node for example)
 
-      dedicated_pool: map # Managed dedicated pools are used to allocate dedicated hosts on demand and manage their life to save some money
+      dedicated_pool: map  # Managed dedicated pools are used to allocate dedicated hosts on demand and manage their life to save some money
         <name>: map
           type: string  # Type of the dedicated hosts pool (example: "mac2.metal")
           zone: string  # Where to allocate the dedicated host (example: "us-west-2c")
