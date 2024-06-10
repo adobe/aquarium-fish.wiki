@@ -30,9 +30,29 @@ drivers:
       key_id:     string  # IAM role credential key id
       secret_key: string  # IAM role credential secret key
 
-      account_ids: []string  # Trusted account IDs to filter vpc, subnet, sg, images, snapshots... Default is the same as creds account
-      instance_tags: map     # Instance tags to use when this node provision them (to identify the node for example)
-      dedicated_pool: map    # Managed dedicated pools are used to allocate dedicated hosts on demand and manage their life to save some money
+      account_ids:   []string  # Trusted account IDs to filter vpc, subnet, sg, images, snapshots... Default is the same as creds account
+      instance_tags: map       # Instance tags to use when this node provision them (to identify the node for example)
+
+      dedicated_pool: map       # Managed dedicated pools are used to allocate dedicated hosts on demand and manage their life to save some money
+        "<name>": map
+          type: string  # Type of the dedicated hosts pool (example: "mac2.metal")
+          zone: string  # Where to allocate the dedicated host (example: "us-west-2c")
+          max:  uint    # Maximum dedicated hosts to allocate
+
+          # Optimization for the Mac dedicated hosts to send them in [scrubbing process] to save money
+          # (scrubbing is free but takes ~1-2h) when we can't release the host ([24h min limit]). When
+          # this option is set to 0 - no scrubbing is enabled. When it's set - then it's duration to
+          # stay idle and then run and terminate empty instance to trigger scrubbing. Without this delay
+          # the host will have no time to be utilized by the new workload, which is not good from
+          # utilization perspective.
+          #
+          # Current implementation is attached to state update, which could be API consuming, so this
+          # duration should be >= 1 min, otherwise API requests will be too often.
+          #
+          # [scrubbing process]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/mac-instance-stop.html
+          # [24h min limit]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-mac-instances.html#mac-instance-considerations
+          scrubbing_delay: duration  # Format example: 10m30s
+          
 ```
 
 ### Account configuration:
@@ -73,6 +93,8 @@ definition:
 
     userdata_format: string  # Empty if not needed or "json", "env", "ps1" to store the metadata in instance userdata field
     userdata_prefix: string  # Could be used with "env" or "ps1" format to add some prefix to each flattened key of the metadata
+
+    pool: string  # Which dedicated pool (from configuration) to use to run this instance - otherwise will not use any specific pool
 
   resources:
     cpu:     uint    # Amount of CPUs (threads), not used and defined in `instance_type`
