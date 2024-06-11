@@ -12,6 +12,21 @@ it worth it.
 Like any other remote driver - this one doesn't consume your Fish node machine resources, but uses
 the cloud resources to spin-up the environments.
 
+### Dedicated hosts
+
+In order to spin-up mac instances you really need to have a dedicated host and it's pricey, because
+Apple decided that on AWS you would not be able to release the host for 24h straight...
+
+But luckily we found a workaround that utilizes another "feature" of Mac machines on AWS - it's
+mandatory scrubbing process, which is running every time you stop or terminate an instance. It puts
+dedicated host in pending state for ~1h30m, but the nice thing that you don't have to pay for that.
+
+So Fish just runs empty instance in case dedicated host is younger then 24h and don't do anything
+for parameterized delay (scrubbing_delay). It's not optimal solution (consumes 5-9 times more
+machines), but it allows you to pay none for the time dedicated host is just sitting there.
+
+The rest of the dedicated hosts are running as usual and releasing when not in use anymore.
+
 ## Usage
 
 To use the driver you need:
