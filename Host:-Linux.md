@@ -65,7 +65,7 @@ The commands are executed through SSH as root on Ubuntu 20.04 x64. Make sure you
 7. Create the unit service file to the systemd configs
    ```ini
    [Unit]
-   Description=Run aquarium-fish node service as unprevileged user
+   Description=Run aquarium-fish node service as unprivileged user
    After=network.target
 
    [Service]
