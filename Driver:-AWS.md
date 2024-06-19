@@ -110,6 +110,8 @@ servicequotas:ListServiceQuotas # Determine the limits for the project to identi
 servicequotas:ListAWSDefaultServiceQuotas # Determine the limits for the project to identify the capacity
 ```
 
+Also for triggering of the mac dedicated host scrubbing process it needs to have the **default VPC**, please check details in [#71](https://github.com/adobe/aquarium-fish/issues/71).
+
 ## Label definition
 
 Describes the available options of the driver label definition:
