@@ -95,7 +95,7 @@ ec2:CreateTags              # Tag the resources we own like instances, volumes &
 ec2:DescribeHosts           # Get info about the available dedicated hosts to use them during Allocation, also used in dedicated pool for management
 ec2:DescribeImages          # Get info about the available images and find their ID's
 ec2:DescribeInstances       # List the running instances
-ec2:DescribeInstanceAttribute  # Used by image creation to detect instance disks
+ec2:DescribeInstanceAttribute  # Used by TaskImage to detect instance disks
 ec2:DescribeInstanceTypes   # Used to figure out the architecture of the host to find the right image for triggering mac scrubbing process
 ec2:DescribeSecurityGroups  # To locate the security group by name or ID
 ec2:DescribeSnapshots       # To list the snapshots and their tags and find the latest ID
