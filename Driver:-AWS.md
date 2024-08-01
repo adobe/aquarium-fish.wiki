@@ -90,6 +90,7 @@ drivers:
 EC2 user needs not much permissions, but it's always a good idea to check the used requests in `aws driver` sources or use AWS IAM Access Advisor to remove unused permissions:
 ```
 ec2:AllocateHosts           # Used in dedicated pool to create new dedicate hosts
+ec2:CreateImage             # Used by TaskImage to create image of the instance
 ec2:CreateSnapshots         # To create snapshots of the disks - for caching
 ec2:CreateTags              # Tag the resources we own like instances, volumes & snapshots - very useful
 ec2:DescribeHosts           # Get info about the available dedicated hosts to use them during Allocation, also used in dedicated pool for management
