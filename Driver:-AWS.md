@@ -95,6 +95,7 @@ ec2:CreateTags              # Tag the resources we own like instances, volumes &
 ec2:DescribeHosts           # Get info about the available dedicated hosts to use them during Allocation, also used in dedicated pool for management
 ec2:DescribeImages          # Get info about the available images and find their ID's
 ec2:DescribeInstances       # List the running instances
+ec2:DescribeInstanceAttribute  # Used by image creation to detect instance disks
 ec2:DescribeInstanceTypes   # Used to figure out the architecture of the host to find the right image for triggering mac scrubbing process
 ec2:DescribeSecurityGroups  # To locate the security group by name or ID
 ec2:DescribeSnapshots       # To list the snapshots and their tags and find the latest ID
@@ -120,16 +121,19 @@ definition:
   driver: aws
 
   options:
-    image:          string  # EC2 AMI ID/Name (not a tag) you want to use as image for the instance
+    image:          string  # EC2 AMI ID/Name/Tag:Value of the image you want to use (Tag:Value is usually a bad idea for reproducibility)
     instance_type:  string  # EC2 instance type, [AWS Instance Types](https://aws.amazon.com/ec2/instance-types/)
     security_group: string  # EC2 VPC Security group ID/Name (not a tag) to attach to the instance
     tags:           map     # EC2 Tags to add during instance creation
     encrypt_key:    string  # KMS Key ID or Alias in format "alias/<name>" for newly created disks
+    pool:           string  # Which dedicated pool (from configuration) to use to run the instance - otherwise will not use any specific pool
 
     userdata_format: string  # Empty if not needed or "json", "env", "ps1" to store the metadata in instance userdata field
     userdata_prefix: string  # Could be used with "env" or "ps1" format to add some prefix to each flattened key of the metadata
 
-    pool: string  # Which dedicated pool (from configuration) to use to run this instance - otherwise will not use any specific pool
+    # TaskImage options
+    task_image_name:        string  # Use this name to new image with defined name + "-DATE.TIME" suffix
+    task_image_encrypt_key: string  # KMS Key ID or Alias in format "alias/<name>" if need to re-encrypt the newly created AMI snapshots
 
   resources:
     cpu:     uint    # Amount of CPUs (threads), not used and defined in `instance_type`
