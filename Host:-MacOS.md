@@ -49,6 +49,10 @@ The commands are executed through SSH as root on MacOS 11 x64. Make sure you kno
    node_location: us-west-2a
    default_resource_lifetime: 1h30m
 
+   # Recommended to specify how much resources the Fish node could consume
+   cpu_limit: 2         # For local resource management 1-2 is ok, for server-only could be skipped to consume as much as possible
+   mem_target: '512MB'  # To tell GC where to become really aggressive, otherwise could cause OOM if to close to system limit
+
    # In case you configure the drivers - only the defined drivers will be activated
    drivers:
      # Configure vmx here for example
