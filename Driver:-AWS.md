@@ -27,6 +27,24 @@ machines), but it allows you to pay none for the time dedicated host is just sit
 
 The rest of the dedicated hosts are running as usual and releasing when not in use anymore.
 
+#### [Budgeting simulator](https://github.com/adobe/aquarium-fish/blob/main/docs/drivers/aws/aws_simulator/aws_dedicated_mac_pool_simulator.py)
+
+The budgeting for such complicated system could be a pain, so I've added a simple simulator for
+this purpose. It will input the workloads data in CSV format (check script header) and passes it
+through all the same processes that are happening within the Fish AWS allocator to spit out the
+next statistics example in the end (1yr mac pipeline data and 500 hosts cap was used):
+
+```
+Simulator statistics:
+Max: Instances: 112 Hosts: 500 Queue: 55 wait (minutes): 11.65
+
+                              Jan        Feb        Mar        Apr        May        Jun        Jul        Aug        Sep        Oct        Nov        Dec
+Instances       h/mon:   10038.73   11151.81   10096.55   10309.90   10730.29   10118.50   10598.17   11414.20   13024.22   10912.37    4422.56    6437.40
+Hosts           h/mon:   31073.04   33830.46   34200.53   34816.49   35649.71   33562.03   35162.53   36152.82   37476.56   35056.38   14249.24   21735.57
+Queue           h/mon:       0.27       3.69       9.88      14.60      18.39      14.50      13.48       6.27      16.18       2.60       6.64       0.00
+Queue Mean wait s/mon:       1.26       1.91       2.21       2.65       3.68       2.66       2.32       2.30       2.25       2.23       4.11       0.00
+```
+
 ## Usage
 
 To use the driver you need:
