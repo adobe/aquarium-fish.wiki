@@ -160,7 +160,7 @@ definition:
   resources:
     cpu:     uint    # Amount of CPUs (threads), not used and defined in `instance_type`
     ram:     uint    # Amount of memory (in GB), not used and defined in `instance_type`
-    network: string  # Empty, VPC ID, Subnet ID or Tag:Value of vpc/subnet, if empty - will use default VPC, if VPC - will use the underused subnet of it
+    network: string  # Empty, VPC ID, Subnet ID or Tag:Value of vpc/subnet, if empty - will use default VPC, if VPC - will use the underused subnet of it. NOTE: be careful, when you select `pool` - you should have all the mentioned zones available as subnets in used labels, otherwise mismatch could happen during allocation: so just stick to VPC id/tag with all the mentioned zones allocated.
 
     disks:   map     # Disks to create/use in the VM
       <path>:        # Path of the disk device, [AWS User Guide](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/device_naming.html)
