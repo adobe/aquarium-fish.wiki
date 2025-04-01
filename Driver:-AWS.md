@@ -72,6 +72,20 @@ drivers:
           zones: []string  # Where to allocate the dedicated host (example: ["us-west-2a", "us-west-2c"])
           max:   uint      # Maximum dedicated hosts to allocate
 
+          # AWS has a bug in it's API - when you getting the dedicated hosts availability it can say the
+          # host is become available, but in fact it's not. Particularly we see that with mac machines
+          # when they are returning after scrubbing. So this delay will add the requested delay between
+          # previous state of the dedicated host and available state, so the allocations will not fail.
+          pending_to_available_delay: duration  # Format example: "5m"
+
+          # Specifies when the dedicated host can be released after allocation. By default for mac type
+          # it's set to [24h] but you can set to half a year or more to keep the host in your pool as
+          # long as you need. If you want to set it to lower value for mac, then 24h - please consult
+          # the AWS docs regarding that.
+          #
+          # [24h]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-mac-instances.html#mac-instance-considerations
+          release_delay: duration  # Format example: "24h", "6M", "30d"
+
           # Is a special optimization for the Mac dedicated hosts to send them in [scrubbing process] to
           # save money when we can't release the host due to Apple's license of [24 hours] min limit.
           #
@@ -99,7 +113,7 @@ drivers:
           #
           # [24 hours]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-mac-instances.html#mac-instance-considerations
           # [scrubbing process]: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/mac-instance-stop.html
-          scrubbing_delay: duration  # Format example: 10m30s
+          scrubbing_delay: duration  # Format example: "10m"
           
 ```
 
