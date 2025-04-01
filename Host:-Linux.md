@@ -35,6 +35,7 @@ The commands are executed through SSH as root on Ubuntu 20.04 x64. Make sure you
    ---
    node_name: test-node-lin.corp.example.com
    node_location: us-west-2a
+   node_slots_limit: 4
    default_resource_lifetime: 1h30m
 
    # Recommended to specify how much resources the Fish node could consume
