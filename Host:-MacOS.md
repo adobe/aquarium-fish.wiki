@@ -47,6 +47,7 @@ The commands are executed through SSH as root on MacOS 11 x64. Make sure you kno
    ---
    node_name: test-node-mac.corp.example.com
    node_location: us-west-2a
+   node_slots_limit: 5
    default_resource_lifetime: 1h30m
 
    # Recommended to specify how much resources the Fish node could consume
