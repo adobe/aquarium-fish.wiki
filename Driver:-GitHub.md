@@ -209,7 +209,7 @@ drivers:
       api_app_key: |
         <GITHUB_APP_PEM_PRIVATE_KEY>
       filters:
-        <ORG>/<REPO>:
+        <ORG>/<REPO>:  # Supports path wildcards
           webhook_secret: <GITHUB_WEBHOOK_SECRET>
 ```
 
