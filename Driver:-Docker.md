@@ -1,4 +1,4 @@
-# Docker driver
+# Docker provider driver
 
 Docker is relatively easy and quick way to run linux environments on any of your machines. It's
 better to use Linux hosts (as it meant to be), but could also work well with Mac and Win docker
@@ -8,12 +8,12 @@ installations.
 
 [[img/Aquarium_Fish-how_docker_driver_manages_resource.svg|alt=How Docker driver works?]]
 
-Docker could be both local or remote driver - but in both cases you will need docker utility to be
+Docker could be both local or remote provider driver - but in both cases you will need docker utility to be
 installed and in remote config you will need to setup it properly to use the remote docker server.
 
 ## Usage
 
-To use the driver you need:
+To use the provider driver you need:
 * Install Docker
 * Create the image - [Aquarium Bait](https://github.com/adobe/aquarium-bait) will be the simplest way
 * Run the Aquarium Fish node, create Label and send Application to receive the resource you want
@@ -22,11 +22,11 @@ NOTE: The images are not pulled from dockerhub, aquarium-fish uses distillated t
 
 ## Configuration
 
-Describes the driver options in the `drivers` section in the aquarium-fish config file:
+Describes the provider driver options in the `provider drivers` section in the aquarium-fish config file:
 ```yaml
 drivers:
-  - name: docker
-    cfg:
+  providers:
+    docker:
       docker_path: string  # Absolute path to the `docker` executable binary, located automatically if it's in PATH
 
       is_remote: bool  # In case the docker client does not use the local node resources
@@ -58,7 +58,7 @@ drivers:
 
 ## Label definition
 
-Describes the available options of the driver label definition:
+Describes the available options of the provider driver label definition:
 ```yaml
 definition:
   driver: docker
