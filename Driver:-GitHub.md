@@ -125,7 +125,7 @@ Creating of an App is a big topic, but here we will cover the simplest one.
 
 1. You need to choose where you want to create an App:
    * For personal App: https://github.com/settings/apps/new
-   * For organization App: https://github.com/organizations/<NAME>/settings/apps/new
+   * For organization App: https://github.com/organizations/%ORG%/settings/apps/new
 2. Then pick an App name and put some description in.
    If you plan to use a number of Fish clusters for different purposes - it's better to reflect
    that in the App name - for example add `-Org-Dev` suffix to show
