@@ -1,4 +1,4 @@
-# AWS driver
+# AWS provider driver
 
 AWS is the first cloud driver you can use with Aquarium Fish - now in addition to your local
 resources you can borrow the resources from outside. It needs some additional preparation to
@@ -57,8 +57,8 @@ To use the driver you need:
 Describes the driver options in the `drivers` section in the aquarium-fish config file:
 ```yaml
 drivers:
-  - name: aws
-    cfg:
+  providers:
+    aws:
       region:     string  # The AWS EC2 region to use
       key_id:     string  # IAM role credential key id
       secret_key: string  # IAM role credential secret key
@@ -119,7 +119,7 @@ drivers:
 
 ### Account configuration:
 
-EC2 user needs not much permissions, but it's always a good idea to check the used requests in `aws driver` sources or use AWS IAM Access Advisor to remove unused permissions:
+EC2 user needs not much permissions, but it's always a good idea to check the used requests in `aws provider driver` sources or use AWS IAM Access Advisor to remove unused permissions:
 ```
 ec2:AllocateHosts                         # Used in dedicated pool to create new dedicate hosts
 ec2:CopyImage                             # Used by TaskImage to re-encrypt the temporary image
@@ -151,7 +151,7 @@ Also for triggering of the mac dedicated host scrubbing process it needs to have
 
 ## Label definition
 
-Describes the available options of the driver label definition:
+Describes the available options of the provider driver label definition:
 ```yaml
 definition:
   driver: aws
@@ -189,7 +189,7 @@ definition:
 
 ## Available ApplicationTask's
 
-AWS driver supports the next tasks that could be executed during the instance runtime:
+AWS provider driver supports the next tasks that could be executed during the instance runtime:
 
 ### Task: `snapshot`
 
