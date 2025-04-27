@@ -1,4 +1,4 @@
-# VMX driver
+# VMX provider driver
 
 The driver was created to run virtual machines using VMware Fusion/Workstation solution. The killer
 feature of it - that it allows the unified way to create VM image and run it on any kind of OS you
@@ -8,12 +8,12 @@ have and maintain the unified images library across all your local resources (li
 
 [[img/Aquarium_Fish-how_vmx_driver_manages_resource.svg|alt=How VMX driver works?]]
 
-VMX driver uses Fusion/Workstation to start-up the VM's right on the Fish node machine. So make sure
+VMX provider driver uses Fusion/Workstation to start-up the VM's right on the Fish node machine. So make sure
 VMware Fusion/Workstation is installed properly.
 
 ## Usage
 
-To use the driver you need:
+To use the provider driver you need:
 * Install VMware Fusion or Workstation
 * Make sure it have the license configured and can run VM
 * Create the image - [Aquarium Bait](https://github.com/adobe/aquarium-bait) will be the simplest way
@@ -21,11 +21,11 @@ To use the driver you need:
 
 ## Configuration
 
-Describes the driver options in the `drivers` section in the aquarium-fish config file:
+Describes the provider driver options in the `provider drivers` section in the aquarium-fish config file:
 ```yaml
 drivers:
-  - name: vmx
-    cfg:
+  providers:
+    vmx:
       vmrun_path:        string  # Absolute path to the `vmrun` executable binary, located automatically if it's in PATH
       vdiskmanager_path: string  # Absolute path to the `vmware-vdiskmanager` exec binary, located automatically from vmrun_path
 
@@ -58,7 +58,7 @@ drivers:
 
 ## Label definition
 
-Describes the available options of the driver label definition:
+Describes the available options of the provider driver label definition:
 ```yaml
 definition:
   driver: vmx
