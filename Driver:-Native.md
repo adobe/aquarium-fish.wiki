@@ -1,4 +1,4 @@
-# Native driver
+# Native provider driver
 
 Native is the close-to-baremetal provider, which allows to run your workload nearby the Fish node,
 but as separated user. The user creates dynamically and could have all the benefits of pre-isntalled
@@ -16,7 +16,7 @@ For that it needs additional sudo/runas permissions, so make sure you setup them
 
 ## Usage
 
-To use the driver you need:
+To use the provider driver you need:
 * Setup the sudo/runas permissions:
    * MacOS:
       1. On modern MacOS you will need to set `Full Disk Access` for aquarium-fish binary, otherwise it will be unable to delete the user and will fail with next message during verification on startup ([PR#57 comment](https://github.com/adobe/aquarium-fish/pull/57#issuecomment-1961892634)):
@@ -27,7 +27,7 @@ To use the driver you need:
          To fix that you will need to go to MacOS settings into `Privacy & Security` and enable `Full Disk Access` for aquarium-fish when it will fail the first time. If it will not fail to delete the user - you would not need to enable `Full Disk Access`.
       2. Modify sudoers by saving the next content using `sudo visudo /etc/sudoers.d/aquarium-fish-driver-native`. Please create /etc/sudoers.d directory if it does not exist.
          ```sudoers
-         # Configuration allows aquarium-fish to run native driver
+         # Configuration allows aquarium-fish to run native provider driver
          # Here _aquarium-fish - is user, for other things please check `man sudoers`
 
          # Create new user
@@ -53,11 +53,11 @@ To use the driver you need:
 
 ## Configuration
 
-Describes the driver options in the `drivers` section in the aquarium-fish config file:
+Describes the provider driver options in the `provider drivers` section in the aquarium-fish config file:
 ```yaml
 drivers:
-  - name: native
-    cfg:
+  providers:
+    native:
       su_path:        string  # Path to the su (login as user) binary
       sudo_path:      string  # Path to the sudo (privilege escalation) binary
       sh_path:        string  # Path to the sh (simple user shell) binary
@@ -100,7 +100,7 @@ drivers:
 
 ## Label definition
 
-Describes the available options of the driver label definition:
+Describes the available options of the provider driver label definition:
 ```yaml
 definition:
   driver: native
