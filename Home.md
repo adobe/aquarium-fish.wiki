@@ -6,15 +6,17 @@ The components of the Aquarium Fish are packed to single binary for each support
 
 ## Features
 
-* Distributed - uses SQLite and cluster sync consensus to have no external DB dependencies
+* CI/Release-oriented - implements best DevOps practices of managing build/test environments
+* Distributed - uses cluster sync consensus to distribute information between the nodes
 * One binary - golang codebase to simplify integration and distribution
-* ORM - uses transparent Structure - DB - Structure translation so no need to worry about DB data much
+* Embedded Key-Value DB - no need to deploy separated database and manage it
 * REST API - simple way to communicate (Basic Auth + TLS transport included) and generated out of OpenAPI specs
-* Drivers - can work with any kind of resources (VMWare Fusion for MacOS, docker... But overall it's able to manage clouds & HW as well)
+* Drivers - plugin interface for external schedulers & compute resources:
+   * Gates - allows to communicate with schedulers (Github) or enable other interfaces for user (proxyssh/proxysocks)
+   * Providers - can work with any kind of compute resources (VMWare, docker, AWS, native)
 * Simple start - just a TCP port (API) & drivers additional configs if needed
 * Modular - easy to replace components with your own implementation
 * Secure - SSL certificates and API keys to securely access the functionality
-* Built-in proxy with allowlists - for proper sandboxing of the environments, business continuity and nice load distribution
 
 [[img/Aquarium_Fish-application_parts.svg|alt=Aquarium Fish - Application parts]]
 
