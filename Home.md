@@ -1,44 +1,46 @@
-Aquarium Fish - is a main part of [[Aquarium]] and completely distributed heterogeneous dynamic resource management system. It's a userspace daemon that serves the resources of the hardware node pool or remote resources (like clouds).
+# Aquarium Fish: A Distributed Resource Management System
 
-> CO: Fish lives in Aquarium
+Aquarium Fish is a core component of the [[Aquarium]] platform, serving as a dynamic and heterogeneous resource management system. It functions as a userspace daemon, managing resources from both local hardware pools and remote resources such as cloud environments.
 
-The components of the Aquarium Fish are packed to single binary for each supported OS and configuration are basically not needed, this makes the deployment process as easy as possible and allows developers to quickly run the required environment locally and check what went wrong on the CI system or to play with the pipelines on actual CI/CD Build/Release environments.
+> **CO**: Fish lives in the Aquarium.
 
-## Features
+The Aquarium Fish components are bundled into a single binary per supported operating system, eliminating the need for additional configurations. This streamlined packaging simplifies deployment, enabling developers to quickly run the required environment locally, debug CI system issues, or experiment with pipelines in real-world CI/CD build and release environments.
 
-* CI/Release-oriented - implements best DevOps practices of managing build/test environments
-* Distributed - uses cluster sync consensus to distribute information between the nodes
-* One binary - golang codebase to simplify integration and distribution
-* Embedded Key-Value DB - no need to deploy separated database and manage it
-* REST API - simple way to communicate (Basic Auth + TLS transport included) and generated out of OpenAPI specs
-* Drivers - plugin interface for external schedulers & compute resources:
-   * Gates - allows to communicate with schedulers (Github) or enable other interfaces for user (proxyssh/proxysocks)
-   * Providers - can work with any kind of compute resources (VMWare, docker, AWS, native)
-* Simple start - just a TCP port (API) & drivers additional configs if needed
-* Modular - easy to replace components with your own implementation
-* Secure - SSL certificates and API keys to securely access the functionality
+## Key Features
 
-[[img/Aquarium_Fish-application_parts.svg|alt=Aquarium Fish - Application parts]]
+- **CI/Release-Oriented**: Implements best DevOps practices for managing build/test environments.
+- **Distributed**: Utilizes cluster synchronization consensus to distribute information between nodes.
+- **Single Binary**: A Go-based codebase simplifies integration and distribution.
+- **Embedded Key-Value Database**: No need for a separate database deployment and management.
+- **REST API**: Provides a simple communication interface (Basic Auth + TLS transport included) auto-generated from OpenAPI specifications.
+- **Driver Support**: Plugin interface for external schedulers and compute resources, including:
+  - **Gates**: Facilitates communication with schedulers (e.g., GitHub) or enables additional user interfaces (e.g., proxyssh/proxysocks).
+  - **Providers**: Works with various compute resources (VMWare, Docker, AWS, native).
+- **Simple Start**: Requires only a TCP port (API) and additional configuration for drivers if needed.
+- **Modular**: Easily replaceable components for custom implementations.
+- **Secure**: Utilizes SSL certificates and API keys for secure access to functionality.
 
-## General usage
+![Aquarium Fish - Application Parts](img/Aquarium_Fish-application_parts.svg "Aquarium Fish - Application Parts")
 
-When cluster receives the Resource request (Application) - each node solves a task: they are tries to calculate when it will be able to provide the required resource and provides this information for the cluster to decide which one will be chosen.
+## General Usage
 
-Also node maintains the Resources in order to quickly respond on the request. For example cluster finds out that xcode12.2 label is in high demand right now, so some nodes can predict it and start in advance to rapidly handle the request. Still way to go - but not that hard to implement as you think.
+When the cluster receives a resource request (Application), each node computes if it can provide the required resource and shares this information with the cluster. The cluster then selects the optimal node to fulfill the request.
 
-The common usage path is (check the [example scripts](https://github.com/adobe/aquarium-fish/blob/main/examples) here):
+Each node also manages resources to quickly respond to requests. For example, if the demand for a resource like **xcode12.2** is high, some nodes can predict this and begin provisioning resources ahead of time to meet demand. While there's still work to be done, implementing such functionality is more straightforward than it may appear.
 
-* **Run Fish cluster** - just run the required amount of nodes on the available pool of machines (or just one machine) and join them together. You can run one node as a seed and join the others to this first node - cluster will be formed automatically.
-* **Create Label** - labels stores the environment description, so you can be sure that the specified label is exactly what you need. Labels are immutable, but you can create another version of the label.
-* **Create Application** - to request the resource you need to form an application that will be reviewed by the cluster, each node will vote during the [election process](https://github.com/adobe/aquarium-fish#how-the-cluster-choose-node-for-resource-allocation) and some node will be elected and will provide the resource for you.
-* **Monitor the Resource allocation** - the election process could take some time (depends on the cluster load), so make sure you check the Application status is not went ERROR.
-* **Use the Resource** - usually the resource you requested will find you (in Jenkins CI Agent case, for example), but overall it depends on how you setup the cluster & configured the drivers.
-* **Deallocate the Resource** - when you're completed your workload execution, don't forget to deallocate the resource.
+A typical usage path involves the following steps (see the [example scripts](https://github.com/adobe/aquarium-fish/blob/main/examples) for more details):
 
-If you want to know better about the internal resources - definitely worth to read the [OpenAPI spec documentation](https://github.com/adobe/aquarium-fish/blob/main/docs/openapi.yaml) - it contains alot of useful information about the objects used by the Fish cluster.
+1. **Run Fish Cluster**: Start the desired number of nodes on an available pool of machines (or just one machine) and join them. You can designate one node as the seed and connect others to it. The cluster will form automatically.
+2. **Create a Label**: Labels describe the environment, ensuring that the specified label is exactly what you need. While labels are immutable, you can create new versions of labels.
+3. **Create an Application**: To request a resource, form an application. The cluster will review the request, and each node will vote during the [election process](https://github.com/adobe/aquarium-fish#how-the-cluster-choose-node-for-resource-allocation). A node will be selected to provide the resource.
+4. **Monitor Resource Allocation**: The election process may take some time depending on the cluster load. Be sure to check the application status and ensure it hasn't encountered an error.
+5. **Use the Resource**: Once the resource is allocated, you can typically begin using it (e.g., in a Jenkins CI Agent). However, resource availability depends on the cluster setup and driver configurations.
+6. **Deallocate the Resource**: Once you've completed your workload, remember to deallocate the resource to free it up for others.
 
-### Cluster networking
+For a deeper understanding of internal resources, check out the [OpenAPI spec documentation](https://github.com/adobe/aquarium-fish/blob/main/docs/openapi.yaml). It contains valuable information about the objects used by the Fish cluster.
 
-The next schema shows how the cluster interacts with each node, which interfaces are exposed and how the node are looks inside:
+### Cluster Networking
 
-[[img/Aquarium_Fish-network_schema.svg|alt=Aquarium Fish - Network schema]]
+The diagram below illustrates how the cluster interacts with each node, the exposed interfaces, and the internal structure of the nodes:
+
+![Aquarium Fish - Network Schema](img/Aquarium_Fish-network_schema.svg "Aquarium Fish - Network Schema")
