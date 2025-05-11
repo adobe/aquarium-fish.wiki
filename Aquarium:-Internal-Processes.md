@@ -2,7 +2,9 @@ The Aquarium cluster have a hidden gem - it's the internal processes which are e
 
 ## Overview of Application process
 
-<img src="img/Aquarium_Fish-application_process.svg" alt="Aquarium Fish - Application Process"/>
+<a href="img/Aquarium_Fish-application_process.svg" target="_blank">
+  <img src="img/Aquarium_Fish-application_process.svg" align="right" height="600" alt="Aquarium Fish - Application Process"/>
+</a>
 
 The main process happening on the Aquarium-Fish is Application process - when user requests for the Resource (new environment) to be allocated. So, it starts with Election, then Allocation happens and then, after the user request (or timeout) Deallocation happens.
 
