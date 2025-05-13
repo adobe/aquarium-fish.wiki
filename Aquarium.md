@@ -18,8 +18,10 @@ In simple terms, you integrate a cluster of Aquarium Fish nodes using a plugin o
 
 Initially, the primary need was for a reliable and stable CI/Release infrastructure. Many organizations struggle with efficient resource management, particularly when dealing with heterogeneous build/test environments such as MacOS and Windows, which demand high performance and minimal overhead. Based on extensive discussions, the following core requirements were identified:
 
+* Secured (it's by default)
+   > The architecture need to be designed as secured from ground-up (this item here is to clarify this important moment).
 * Preserve build environments for over 10 years
-   > Jenkins must ensure that legacy releases remain buildable, especially for long-term contracts (e.g., government obligations).
+   > We must ensure that legacy releases remain buildable, especially for long-term contracts (e.g., government obligations).
 * Provide protected, immutable build/test environments
    > Resources are created from images and destroyed after use to prevent cross-contamination between workloads.
 * Enable rule-based resource sharing
