@@ -65,6 +65,8 @@ drivers:
 
       account_ids:   []string  # Trusted account IDs to filter vpc, subnet, sg, images, snapshots... Default is the same as creds account
       instance_tags: map       # Instance tags to use when this node provision them (to identify the node for example)
+      instance_key:  string    # AWS Instance Key Pair name to use while creating of the instance, can't be used with ProxySSH because privkey is unknown
+      instance_key_prefix string # AWS prefix for auto-generated Instance Key
 
       dedicated_pool: map  # Managed dedicated pools are used to allocate dedicated hosts on demand and manage their life to save some money
         <name>: map
@@ -124,8 +126,10 @@ EC2 user needs not much permissions, but it's always a good idea to check the us
 ec2:AllocateHosts                         # Used in dedicated pool to create new dedicate hosts
 ec2:CopyImage                             # Used by TaskImage to re-encrypt the temporary image
 ec2:CreateImage                           # Used by TaskImage to create image of the instance
+ec2:CreateKeyPair                         # To generate a temporary instance SSH key
 ec2:CreateSnapshots                       # To create snapshots of the disks - for caching
 ec2:CreateTags                            # Tag the resources we own like instances, volumes & snapshots - very useful
+ec2:DeleteKeyPair                         # To cleanup the temporary instance SSH key
 ec2:DeleteSnapshot                        # Used by TaskImage to complete image delete by removing it's snapshots
 ec2:DeregisterImage                       # Used by TaskImage to cleanup the tmp image after re-encrypting
 ec2:DescribeHosts                         # Get info about the available dedicated hosts to use them during Allocation, also used in dedicated pool for management
