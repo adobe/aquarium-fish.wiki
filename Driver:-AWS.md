@@ -65,7 +65,7 @@ drivers:
 
       account_ids:   []string  # Trusted account IDs to filter vpc, subnet, sg, images, snapshots... Default is the same as creds account
       instance_tags: map       # Instance tags to use when this node provision them (to identify the node for example)
-      instance_key:  string    # AWS Instance Key Pair name to use while creating of the instance, can't be used with ProxySSH because privkey is unknown
+      instance_key:  string    # AWS Instance Key Pair name to use while creating of the instance, default "generate" to create new pair
       instance_key_prefix string # AWS prefix for auto-generated Instance Key
 
       dedicated_pool: map  # Managed dedicated pools are used to allocate dedicated hosts on demand and manage their life to save some money
