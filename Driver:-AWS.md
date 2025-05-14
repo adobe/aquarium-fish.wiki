@@ -54,7 +54,7 @@ To use the driver you need:
 
 ### ProxySSH gate needs:
 * Set `instance_key` to "generate" in aws config options - the driver will create new key for each instance and clean it up on deallocation
-* Your Label definitions should contain `authentication` with defined `username` field
+* Your Label definitions should contain `authentication` with defined `username` field (and, optionally, port of ssh daemon) - this is needed because each image could have different username or port.
 
 ## Configuration
 
@@ -181,6 +181,7 @@ definition:
 
   authentication:
     username: string  # Used to provide user value for ssh connection established by ProxySSH gate
+    port:     uint    # 22 by default, but you can set it if your image have a different port
 
   resources:
     cpu:     uint    # Amount of CPUs (threads), not used and defined in `instance_type`
