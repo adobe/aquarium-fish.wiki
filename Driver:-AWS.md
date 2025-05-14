@@ -48,9 +48,13 @@ Queue Mean wait h/mon:       1.26       1.91       2.21       2.65       3.68   
 ## Usage
 
 To use the driver you need:
-* Create the image - you can use regular AMI's provided by AWS, Aquarium Bait will support in [adobe/aquarium-bait#3](https://github.com/adobe/aquarium-bait/issues/3)
+* Create the image - you can use regular AMI's provided by AWS, Aquarium Bait supports it since [adobe/aquarium-bait#3](https://github.com/adobe/aquarium-bait/issues/3)
 * Put the AWS driver configuration & credentials into the Fish config
 * Run the Aquarium Fish node, create Label and send Application to receive the resource you want
+
+### ProxySSH gate needs:
+* Set `instance_key` to "generate" in aws config options - the driver will create new key for each instance and clean it up on deallocation
+* Your Label definitions should contain `authentication` with defined `username` field
 
 ## Configuration
 
@@ -65,7 +69,7 @@ drivers:
 
       account_ids:   []string  # Trusted account IDs to filter vpc, subnet, sg, images, snapshots... Default is the same as creds account
       instance_tags: map       # Instance tags to use when this node provision them (to identify the node for example)
-      instance_key:  string    # AWS Instance Key Pair name to use while creating of the instance, set to "generate" to create new key pair
+      instance_key:  string    # AWS Instance Key Pair name to use while creating of the instance, set it to "generate" to create new key pair
       instance_key_prefix: string # AWS prefix for auto-generated Instance Key
 
       dedicated_pool: map  # Managed dedicated pools are used to allocate dedicated hosts on demand and manage their life to save some money
@@ -174,6 +178,9 @@ definition:
     # TaskImage options
     task_image_name:        string  # Use this name to new image with defined name + "-DATE.TIME" suffix
     task_image_encrypt_key: string  # KMS Key ID or Alias in format "alias/<name>" if need to re-encrypt the newly created AMI snapshots
+
+  authentication:
+    username: string  # Used to provide user value for ssh connection established by ProxySSH gate
 
   resources:
     cpu:     uint    # Amount of CPUs (threads), not used and defined in `instance_type`
