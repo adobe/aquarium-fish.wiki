@@ -79,7 +79,7 @@ definition:
     disks: map   # The disks to create/use in the VM
       <name>:          # The name of the disk file and label of the filesystem
         label: string  # Optional in case the label should be different from the disk name
-        type:  string  # Filesystem type to format the new disk into, available: "hfs+", "exfat", "fat32"
+        type:  string  # Filesystem type to format the new disk into, available: "raw" (default), "hfs+", "exfat", "fat32"
         size:  uint    # The size of the disk (in GB)
         reuse: bool    # Will mark this disk to stay after the resource is destroyed, WARN: can't be used by multiple VMs for now
 
