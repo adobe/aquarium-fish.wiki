@@ -39,6 +39,15 @@ A typical usage path involves the following steps (see the [example scripts](htt
 
 For a deeper understanding of internal resources, check out the [OpenAPI spec documentation](https://github.com/adobe/aquarium-fish/blob/main/docs/openapi.yaml). It contains valuable information about the objects used by the Fish cluster.
 
+### Permissions
+
+API is enforced with Role-based permission system and contains 3 built-in roles: Administrator, User and Power:
+* Administrator - gives full control to the user
+* User - allows user basic operations with Applications allocation and control of it's own resources
+* Power - is addition to User role that gives user access to ApplicationTasks and request for Access Credentials
+
+Also you can create your own roles to give users more or less privileges, like only managing Labels or view-only access to the system.
+
 ### Cluster Networking
 
 The diagram below illustrates how the cluster interacts with each node, the exposed interfaces, and the internal structure of the nodes:
