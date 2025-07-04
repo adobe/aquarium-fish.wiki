@@ -70,7 +70,7 @@ Golang was selected for its dqlite bindings, lack of GIL, extensive package ecos
 
 The database object model was tailored to distributed cluster needs. For instance, Jenkins "Labels" became versioned environment definitions, preserving specific image versions for long-term reproducibility. Workload execution decisions were made using cluster-wide voting.
 
-The architecture adopted proven patterns (ORM, OpenAPI, plugins), evolving into a lightweight user-space service. It also tackled security concerns by sandboxing execution environments, limiting access, and destroying resources post-use.
+The architecture adopted proven patterns (K-V DB, Protobuf, plugins), evolving into a lightweight user-space service. It also tackled security concerns by sandboxing execution environments, limiting access, and destroying resources post-use.
 
 ### [Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins)
 
@@ -78,7 +78,7 @@ The architecture adopted proven patterns (ORM, OpenAPI, plugins), evolving into 
 
 Built on the [Scripted Cloud Plugin](https://plugins.jenkins.io/scripted-cloud-plugin/), it simplifies functionality akin to the [Kubernetes Plugin](https://plugins.jenkins.io/kubernetes/). It uses Jenkins’ cloud extension point to detect queued workloads and match them with available Aquarium Fish resources. A request is issued to the cluster, which allocates and provisions a node, connects it back to Jenkins, and tears it down post-execution.
 
-Though relatively simple, the plugin encapsulates the key principles of interacting with the Aquarium API. It uses OpenAPI-generated client code and can bootstrap from an init host while dynamically discovering other cluster nodes for redundancy.
+Though relatively simple, the plugin encapsulates the key principles of interacting with the Aquarium API. It uses Protobuf-generated client code and can bootstrap from an init host while dynamically discovering other cluster nodes for redundancy.
 
 ## Internal Processes
 
