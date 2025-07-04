@@ -37,7 +37,7 @@ A typical usage path involves the following steps (see the [example scripts](htt
 5. **Use the Resource**: Once the resource is allocated, you can typically begin using it (e.g., in a Jenkins CI Agent). However, resource availability depends on the cluster setup and driver configurations.
 6. **Deallocate the Resource**: Once you've completed your workload, remember to deallocate the resource to free it up for others.
 
-For a deeper understanding of internal resources, check out the [Protobuf spec documentation](https://github.com/adobe/aquarium-fish/blob/main/protobuf/). It contains valuable information about the objects used by the Fish cluster.
+For a deeper understanding of internal resources, check out the [Protobuf spec documentation](https://github.com/adobe/aquarium-fish/blob/main/proto/). It contains valuable information about the objects used by the Fish cluster.
 
 ### Permissions
 
