@@ -12,9 +12,9 @@ The Aquarium Fish components are bundled into a single binary per supported oper
 - **Distributed**: Utilizes cluster synchronization consensus to distribute information between nodes.
 - **Single Binary**: A Go-based codebase simplifies integration and distribution.
 - **Embedded Key-Value Database**: No need for a separate database deployment and management.
-- **REST API**: Provides a simple communication interface (Basic Auth + TLS transport included) auto-generated from OpenAPI specifications.
+- **REST & RPC API**: Provides a simple communication interface (Basic Auth + TLS transport included) auto-generated from Protobuf specifications.
 - **Driver Support**: Plugin interface for external schedulers and compute resources, including:
-  - **Gates**: Facilitates communication with schedulers (e.g., GitHub) or enables additional user interfaces (e.g., proxyssh/proxysocks).
+  - **Gates**: Facilitates communication with schedulers (e.g., GitHub) or enables additional user interfaces (e.g., proxyssh).
   - **Providers**: Works with various compute resources (VMWare, Docker, AWS, native).
 - **Simple Start**: Requires only a TCP port (API) and additional configuration for drivers if needed.
 - **Modular**: Easily replaceable components for custom implementations.
@@ -37,7 +37,7 @@ A typical usage path involves the following steps (see the [example scripts](htt
 5. **Use the Resource**: Once the resource is allocated, you can typically begin using it (e.g., in a Jenkins CI Agent). However, resource availability depends on the cluster setup and driver configurations.
 6. **Deallocate the Resource**: Once you've completed your workload, remember to deallocate the resource to free it up for others.
 
-For a deeper understanding of internal resources, check out the [OpenAPI spec documentation](https://github.com/adobe/aquarium-fish/blob/main/docs/openapi.yaml). It contains valuable information about the objects used by the Fish cluster.
+For a deeper understanding of internal resources, check out the [Protobuf spec documentation](https://github.com/adobe/aquarium-fish/blob/main/protobuf/). It contains valuable information about the objects used by the Fish cluster.
 
 ### Permissions
 
