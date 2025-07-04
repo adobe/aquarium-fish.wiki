@@ -12,7 +12,7 @@ The Aquarium Fish components are bundled into a single binary per supported oper
 - **Distributed**: Utilizes cluster synchronization consensus to distribute information between nodes.
 - **Single Binary**: A Go-based codebase simplifies integration and distribution.
 - **Embedded Key-Value Database**: No need for a separate database deployment and management.
-- **REST & RPC API**: Provides a simple communication interface (Basic Auth + TLS transport included) auto-generated from Protobuf specifications.
+- **REST & RPC+streaming API**: Provides a simple communication interface (Basic Auth + TLS transport included) auto-generated from Protobuf specifications.
 - **Driver Support**: Plugin interface for external schedulers and compute resources, including:
   - **Gates**: Facilitates communication with schedulers (e.g., GitHub) or enables additional user interfaces (e.g., proxyssh).
   - **Providers**: Works with various compute resources (VMWare, Docker, AWS, native).
