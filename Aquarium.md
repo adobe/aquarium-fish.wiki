@@ -5,6 +5,7 @@ Aquarium originated as an experimental project aimed at managing organizational 
 * [Aquarium Bait](https://github.com/adobe/aquarium-bait) - image builder
 * [Aquarium Fish](https://github.com/adobe/aquarium-fish) - resource management daemon
 * [Aquarium Net Jenkins](https://github.com/adobe/aquarium-net-jenkins) - Jenkins plugin
+* [Packer Plugin Aquarium](https://github.com/adobe/packer-plugin-aquarium) - Packer plugin
 
 ## How It Works
 
@@ -79,6 +80,10 @@ The architecture adopted proven patterns (K-V DB, Protobuf, plugins), evolving i
 Built on the [Scripted Cloud Plugin](https://plugins.jenkins.io/scripted-cloud-plugin/), it simplifies functionality akin to the [Kubernetes Plugin](https://plugins.jenkins.io/kubernetes/). It uses Jenkins’ cloud extension point to detect queued workloads and match them with available Aquarium Fish resources. A request is issued to the cluster, which allocates and provisions a node, connects it back to Jenkins, and tears it down post-execution.
 
 Though relatively simple, the plugin encapsulates the key principles of interacting with the Aquarium API. It uses Protobuf-generated client code and can bootstrap from an init host while dynamically discovering other cluster nodes for redundancy.
+
+### [Packer Plugin Aquarium](https://github.com/adobe/packer-plugin-aquarium)
+
+The plugin allows to use Aquarium as the builder and resource provider for Hashicorp Packer. It's recent addition and still in developement, but already can help to test the images building with Aquarium Bait using ProxySSH feature of Aquarium Fish. So now it should be much easier to organize automated images build process using nothing but already established Aquarium ecosystem.
 
 ## Internal Processes
 
