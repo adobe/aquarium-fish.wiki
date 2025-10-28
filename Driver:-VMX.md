@@ -63,11 +63,11 @@ Describes the available options of the provider driver label definition:
 definition:
   driver: vmx
 
-  options:
-    image:  string  # Name of the main image in the `images` list to run
-    images: map     # Contains the locations of images to use
-      <name>: <url>
-      ...
+  images: list # Contains the locations of images to use
+    - url:     string # Address of the remote image to download it
+      name:    string # Name of the image, if not set will use a part of the Url file name prior to last minus ("-") or ext
+      sum:     string # Checksum of the image in format "<algo>:<checksum>"
+      version: string # Version of the image, if not set will use a part of the Url file name after the last minus ("-") to ext
 
   resources:
     node_filter: list  # List of the Fish Node identifiers, which allow to select the appropriate node for execution. Could use wildcards from path.Match
