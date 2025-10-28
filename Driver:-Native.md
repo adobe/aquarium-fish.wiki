@@ -105,13 +105,14 @@ Describes the available options of the provider driver label definition:
 definition:
   driver: native
 
+  images: list  # Contains the locations of images to use
+    - url: string      # Url address of the remote image to download it
+      sum: string      # Optional (but really recommended) checksum of the image in format "<algo>:<checksum>"
+      name: string     # Optional name of the image, if not set will use a part of the Url file name prior to last minus ("-") or ext
+      version: string  # Optional version of the image, if not set will use a part of the Url file name after the last minus ("-") to ext
+      tag: string      # Optional identifier used by native driver to know which disk to use to unpack the image, if empty - uses user home dir
+
   options:
-    images: list  # Contains the locations of images to use
-      - url: string      # Url address of the remote image to download it
-        sum: string      # Optional (but really recommended) checksum of the image in format "<algo>:<checksum>"
-        name: string     # Optional name of the image, if not set will use a part of the Url file name prior to last minus ("-") or ext
-        version: string  # Optional version of the image, if not set will use a part of the Url file name after the last minus ("-") to ext
-        tag: string      # Optional identifier used by native driver to know which disk to use to unpack the image, if empty - uses user home dir
     entry: string  # Path to binary to be executed as workload. Could use go templates like "{{ .Disks.disk_name }}"
     groups: list   # Which groups to add to the dynamic user during creation, first one is primary one
       - string
