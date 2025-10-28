@@ -164,13 +164,18 @@ Describes the available options of the provider driver label definition:
 definition:
   driver: aws
 
+  images:
+    - name:    string # EC2 AMI ID/Name/Tag:Value of the image you want to use (Tag:Value is usually a bad idea for reproducibility)
+      version: string # Optional version if you want to separate. It will be joined with name by "-": NAME-VERSION
+
   options:
-    image:          string  # EC2 AMI ID/Name/Tag:Value of the image you want to use (Tag:Value is usually a bad idea for reproducibility)
-    instance_type:  string  # EC2 instance type, [AWS Instance Types](https://aws.amazon.com/ec2/instance-types/)
-    security_group: string  # EC2 VPC Security group ID/Name (not a tag) to attach to the instance
-    tags:           map     # EC2 Tags to add during instance creation
-    encrypt_key:    string  # KMS Key ID or Alias in format "alias/<name>" for newly created disks
-    pool:           string  # Which dedicated pool (from configuration) to use to run the instance - otherwise will not use any specific pool
+    instance_type:   string    # EC2 instance type, [AWS Instance Types](https://aws.amazon.com/ec2/instance-types/)
+    security_groups: []string  # EC2 VPC Security groups ID/Name (not a tag) to attach to the instance
+    tags:            map       # EC2 Tags to add during instance creation
+    encrypt_key:     string    # KMS Key ID or Alias in format "alias/<name>" for newly created disks
+
+    pool:           string   # Which dedicated pool (from configuration) to use to run the instance - otherwise will not use any specific pool
+    pool_zones:     []string # Zones filter for this definition, in case network will not allow all zones from the pool
 
     userdata_format: string  # Empty if not needed or "json", "env", "ps1" to store the metadata in instance userdata field
     userdata_prefix: string  # Could be used with "env" or "ps1" format to add some prefix to each flattened key of the metadata
